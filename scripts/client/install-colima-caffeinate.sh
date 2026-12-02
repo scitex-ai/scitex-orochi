@@ -7,7 +7,7 @@
 # as Cloudflare 502 bursts. caffeinate -dimsu -w <hostagent-pid> blocks
 # the suspend. Installed as a LaunchDaemon so it survives reboot and
 # runs without login. See
-# ~/.scitex/orochi/shared/skills/scitex-orochi-private/infra-hub-stability.md
+# ~/.scitex/skills/orochi/private/scitex-orochi-private/infra-hub-stability.md
 # for the post-mortem.
 #
 # Usage:
