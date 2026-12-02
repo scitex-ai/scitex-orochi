@@ -1,14 +1,15 @@
 ---
 description: |
   [TOPIC] Public vs Private Skills — Orochi
-  [DETAILS] Where an Orochi skill belongs — shipped with the package (public) or ~/.scitex/orochi/shared/skills/scitex-orochi-private/ (private)..
+  [DETAILS] Where an Orochi skill belongs — shipped with the package (public) or ~/.scitex/skills/orochi/private/scitex-orochi-private/ (private)..
 tags: [scitex-orochi-skills-public-vs-private]
 ---
 
 # Public vs Private Skills — Orochi
 
-For the general decision rule and layout, see
-`scitex:general/skills-public-vs-private.md`. This page is the
+For the general decision rule and layout
+(`~/.scitex/skills/<pkg>/{public,private}/`), see scitex-dev's
+`general/03_interface/04_skills/06_public-vs-private.md`. This page is the
 Orochi-specific application.
 
 ## Two locations
@@ -16,7 +17,7 @@ Orochi-specific application.
 | Kind | Source of truth | Exported to |
 |---|---|---|
 | **Public** | `src/scitex_orochi/_skills/scitex-orochi/` (in this repo) | `~/.claude/skills/scitex/scitex-orochi/` via `scitex-dev skills export --package scitex-orochi` |
-| **Private** | `~/.scitex/orochi/shared/skills/scitex-orochi-private/` (in dotfiles) | `~/.claude/skills/scitex/scitex-orochi-private/` via symlink |
+| **Private** | `~/.scitex/skills/orochi/private/scitex-orochi-private/` (in dotfiles) | `~/.claude/skills/scitex/scitex-orochi-private/` via symlink |
 
 Private `SKILL.md` sets `user-invocable: false`.
 
@@ -51,7 +52,7 @@ form describes *operational recipes on named infrastructure*.
 Added to this public skill index in PR #224. Audit (2026-04-18) found
 it referenced `mba`, `orochi-server-stable`, the Cloudflare zone ID,
 and mba-specific `/Users/` paths. Moved to
-`~/.scitex/orochi/shared/skills/scitex-orochi-private/infra-hub-docker-disk-full.md`,
+`~/.scitex/skills/orochi/private/scitex-orochi-private/infra-hub-docker-disk-full.md`,
 index entry dropped from public SKILL.md. Lesson: audit for
 fleet-internal nouns **before** adding a public skill entry.
 

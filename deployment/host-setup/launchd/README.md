@@ -136,6 +136,6 @@ for i in $(seq 1 30); do
 done
 ```
 
-See `~/.scitex/orochi/shared/skills/scitex-orochi-private/infra-hub-stability.md`
+See `~/.scitex/skills/orochi/private/scitex-orochi-private/infra-hub-stability.md`
 §"2026-04-27 Incident Post-Mortem — Colima VM Suspension" for the
 full diagnostic chain.

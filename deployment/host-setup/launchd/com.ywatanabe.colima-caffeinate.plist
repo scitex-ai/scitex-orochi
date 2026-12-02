@@ -7,7 +7,7 @@
 
   Installed as a LaunchDaemon (system scope) so it runs at boot without
   requiring the user to log in. See
-  ~/.scitex/orochi/shared/skills/scitex-orochi-private/infra-hub-stability.md
+  ~/.scitex/skills/orochi/private/scitex-orochi-private/infra-hub-stability.md
   for the 2026-04-27 incident post-mortem.
 
   Install via deployment/host-setup/install-colima-caffeinate.sh.
