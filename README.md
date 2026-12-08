@@ -268,7 +268,7 @@ API keys are read from environment variables only -- never hard-code them.
 AGPL-3.0 -- see [LICENSE](LICENSE) for details.
 
 <!-- SciTeX Convention: Footer (Four Freedoms + icon) -->
->Four Freedoms for Research
+>Four Freedoms for Scientific Research
 >
 >0. The freedom to **run** your research anywhere -- your machine, your terms.
 >1. The freedom to **study** how every step works -- from raw data to final manuscript.
