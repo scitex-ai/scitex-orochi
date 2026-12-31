@@ -5,9 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.18.0] - 2027-01-01
 
-- 使っていない初期値を削除
+- 起動には自分の設定が必要になりました（[設定の名前の一覧と作り方](README.md#required-django-and-docker-compose-settings)）。
 
 ## [0.17.0] - 2026-06-20
 

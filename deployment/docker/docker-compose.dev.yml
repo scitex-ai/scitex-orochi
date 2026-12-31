@@ -13,7 +13,7 @@ services:
     volumes:
       - /data/orochi-dev:/data
     environment:
-      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:-dev-secret-key}
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:?DJANGO_SECRET_KEY}
       - DJANGO_DEBUG=true
       - DJANGO_ALLOWED_HOSTS=orochi-dev.scitex.ai,localhost,192.168.11.22,192.168.0.102
       - DJANGO_CSRF_TRUSTED_ORIGINS=https://orochi-dev.scitex.ai
