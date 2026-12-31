@@ -1,6 +1,7 @@
 """Tests for the Orochi hub Django app."""
 
 import json  # noqa: F401
+from pathlib import Path
 from unittest.mock import MagicMock, patch  # noqa: F401
 
 from django.contrib.auth.models import User  # noqa: F401
@@ -33,7 +34,7 @@ class ReadOauthMetadataHelperTest(TestCase):
     """
 
     DOTFILES_AGENT_META = (
-        "/Users/ywatanabe/.dotfiles/src/.scitex/orochi/scripts/agent_meta.py"
+        Path.home() / ".dotfiles/src/.scitex/orochi/scripts/agent_meta.py"
     )
 
     def _import_helper(self):
@@ -51,14 +52,12 @@ class ReadOauthMetadataHelperTest(TestCase):
 
     def test_missing_file_returns_empty(self):
         mod = self._import_helper()
-        from pathlib import Path
 
         result = mod.read_oauth_metadata(Path("/nonexistent/.claude.json"))
         self.assertEqual(result, {})
 
     def test_all_nine_keys_extracted(self):
         import tempfile
-        from pathlib import Path
 
         mod = self._import_helper()
         doc = {
@@ -120,7 +119,6 @@ class ReadOauthMetadataHelperTest(TestCase):
         that looks like a Claude Code token/credential.
         """
         import tempfile
-        from pathlib import Path
 
         mod = self._import_helper()
         hostile = {

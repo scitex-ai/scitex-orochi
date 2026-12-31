@@ -1,7 +1,6 @@
 <!-- ---
 !-- Timestamp: 2026-05-31
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/scitex-orochi/README.md
 !-- --- -->
 
 <!-- SciTeX Convention: Header (logo, tagline, badges) -->

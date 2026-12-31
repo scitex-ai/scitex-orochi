@@ -162,11 +162,10 @@ def scp_mcp_config_to_remote(
 ) -> None:
     """Copy a generated mcp-config json to ``remote_host:<same path>``.
 
-    The json's ``args[0]`` holds a path to ``mcp_channel.ts`` that was
-    resolved on the DISPATCHER (e.g. ``/home/ywatanabe/...`` on Linux).
-    That path is wrong on a macOS remote where ``$HOME=/Users/...``, so
-    before transferring we detect the remote's home dir and rewrite any
-    occurrences of the dispatcher's home prefix to the remote's.
+    The JSON's ``args[0]`` holds the absolute path to ``mcp_channel.ts``
+    on the dispatcher. When the remote uses a different home directory,
+    rewrite the dispatcher's home prefix to the remote home directory
+    before transferring the file.
 
     Creates the parent directory on the remote first. Raises
     ``RuntimeError`` on any failure (remote home detection, mkdir,

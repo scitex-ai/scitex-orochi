@@ -7,7 +7,6 @@ tags: [scitex-orochi-agent-deployment]
 <!-- ---
 !-- Timestamp: 2026-04-17 00:10:37
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/scitex-orochi/src/scitex_orochi/_skills/scitex-orochi/agent-deployment.md
 !-- --- -->
 
 ---

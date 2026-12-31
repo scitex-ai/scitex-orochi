@@ -34,6 +34,8 @@ Observed empirically on 2026-04-14 (todo#425): three head-spartan jobs (`2393417
 
 ### The canonical hardened template
 
+Replace `/home/<user>` with your absolute home directory in the output directive. Create the log directory with `mkdir -p "$HOME/slurm_logs"` before submitting.
+
 ```bash
 #!/bin/bash
 #SBATCH --partition=sapphire
@@ -41,12 +43,12 @@ Observed empirically on 2026-04-14 (todo#425): three head-spartan jobs (`2393417
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=4G
 #SBATCH --job-name=head-spartan
-#SBATCH --output=/home/ywatanabe/slurm_logs/head_spartan_%j.log
+#SBATCH --output=/home/<user>/slurm_logs/head_spartan_%j.log
 
 set -euo pipefail   # fail hard, fail fast, catch pipeline errors
 set -x              # trace every executed command into #SBATCH --output
 
-mkdir -p /home/ywatanabe/slurm_logs
+mkdir -p "$HOME/slurm_logs"
 echo "sbatch wrapper start: job=${SLURM_JOB_ID:-manual} host=$(hostname) ts=$(date -u +%FT%TZ)"
 
 # Module environment — see the Lmod sections above for why this is mandatory
@@ -130,7 +132,7 @@ After modifying the wrapper, verify with a 5-minute throwaway sbatch:
 ```bash
 sbatch --time=5:00 --cpus-per-task=1 --mem=1G \
        --job-name=head-spartan-regression-test \
-       --output=/home/ywatanabe/slurm_logs/regtest_%j.log \
+       --output="$HOME/slurm_logs/regtest_%j.log" \
        <path-to-hardened-wrapper.sh>
 squeue -u $USER   # should show R or PD
 # wait until completion, then:

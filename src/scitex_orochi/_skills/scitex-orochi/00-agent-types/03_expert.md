@@ -1,7 +1,6 @@
 <!-- ---
 !-- Timestamp: 2026-04-16 23:33:25
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/scitex-orochi/src/scitex_orochi/_skills/scitex-orochi/00-agent-types/03-expert.md
 !-- --- -->
 
 ---

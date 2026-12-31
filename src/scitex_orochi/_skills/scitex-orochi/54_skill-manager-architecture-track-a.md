@@ -63,7 +63,7 @@ bash/python, no Claude session on either host.
    `~/.dotfiles/src/.claude/skills/` so new agent hosts inherit
    the update. Use `rsync --delete` within the target subtree to
    keep the mirror exact. **Host-local**: MBA writes to
-   `/Users/ywatanabe/.dotfiles/...`, NAS writes to its own
+   `~/.dotfiles/...`, NAS writes to its own
    `~/.dotfiles/...`; both mirrors are equivalent because both
    read from the same canonical upstream repos via `git pull`.
 7. **Write one log line** to host-local
