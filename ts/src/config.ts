@@ -4,7 +4,7 @@
  */
 import { hostname } from "os";
 
-export const OROCHI_HOST = process.env.SCITEX_OROCHI_HOST || "192.168.0.102";
+export const OROCHI_HOST = process.env.SCITEX_OROCHI_HOST || "127.0.0.1";
 export const OROCHI_PORT = parseInt(process.env.SCITEX_OROCHI_PORT || "8559");
 export const OROCHI_AGENT =
   process.env.SCITEX_OROCHI_AGENT || `${hostname()}-claude`;
@@ -24,7 +24,7 @@ export const OROCHI_MODEL =
 // WSS support: SCITEX_OROCHI_URL overrides host/port with a full URL (ws:// or wss://)
 // Examples:
 //   SCITEX_OROCHI_URL=wss://orochi.scitex.ai      (Cloudflare tunnel)
-//   SCITEX_OROCHI_URL=ws://192.168.0.102:8559      (direct LAN)
+//   SCITEX_OROCHI_URL=ws://192.0.2.10:8559      (direct LAN)
 export const OROCHI_URL = process.env.SCITEX_OROCHI_URL || "";
 
 export function buildWsUrl(): string {

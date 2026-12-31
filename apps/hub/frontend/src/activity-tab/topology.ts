@@ -120,7 +120,7 @@ export function _renderActivityTopology(visible, grid) {
   var W = Math.max(grid.clientWidth || 0, 600);
   var H = Math.max(grid.clientHeight || 0, 420);
   /* pad: reserved edge space for agent badges (they have long names
-   * like head-mba@Yusukes-MacBook-Air.local). Pushed agents toward
+   * like head-mba@example-laptop.local). Pushed agents toward
    * the canvas edge; inner channel ring is more compact so the two
    * rings don't crowd each other. ywatanabe 2026-04-19: "agents
    * should be more outside as they sometimes overlaps channels". */

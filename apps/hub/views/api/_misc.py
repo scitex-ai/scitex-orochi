@@ -1,6 +1,13 @@
 """Miscellaneous endpoints: config, tool-use events, watchdog alerts,
 connectivity matrix, members, web-push subscribe/unsubscribe."""
 
+from apps.hub.fleet_site import (
+    HOSTNAME_ALIASES,
+    LAPTOP_BASTION,
+    STORAGE_BASTION,
+    TERMINAL_HOSTS,
+    WORKSTATION,
+)
 from apps.hub.push import vapid_public_key
 from apps.hub.views.api._common import (
     JsonResponse,
@@ -61,7 +68,14 @@ def api_config(request):
             "uptime": uptime_secs,
             "version": version,
         },
-        "hostname_aliases": _load_hostname_aliases(),
+        "hostname_aliases": {**HOSTNAME_ALIASES, **_load_hostname_aliases()},
+        "terminal_hosts": [
+            {"id": "local", "label": "local (hub container)"},
+            *(
+                {"id": host, "label": "spartan (HPC)" if host == "spartan" else host}
+                for host in TERMINAL_HOSTS
+            ),
+        ],
     }
     # Expose dashboard token if set on workspace
     token = request.GET.get("token", "")
@@ -286,12 +300,12 @@ def api_connectivity(request):
     # Machine nodes (inner ring) — status derived from live agent registry
     nodes = [
         {
-            "id": "ywata-note-win",
-            "label": "ywata-note-win",
+            "id": WORKSTATION,
+            "label": WORKSTATION,
             "role": "deployer/coordinator",
             "type": "machine",
-            "status": _node_status("ywata-note-win"),
-            "liveness": machine_lv.get("ywata-note-win", "offline"),
+            "status": _node_status(WORKSTATION),
+            "liveness": machine_lv.get(WORKSTATION, "offline"),
         },
         {
             "id": "mba",
@@ -325,26 +339,26 @@ def api_connectivity(request):
             "label": "bastion-win",
             "role": "CF tunnel (bastion-win)",
             "type": "bastion",
-            "host": "ywata-note-win",
-            "status": _bastion_status("ywata-note-win"),
+            "host": WORKSTATION,
+            "status": _bastion_status(WORKSTATION),
         },
         {
-            "id": "bastion-mba",
-            "label": "bastion-mba",
+            "id": LAPTOP_BASTION,
+            "label": LAPTOP_BASTION,
             "role": "CF tunnel (bastion.scitex-orochi.com)",
             "type": "bastion",
             "host": "mba",
             "status": _bastion_status("mba"),
         },
         {
-            "id": "bastion-nas",
-            "label": "bastion-nas",
+            "id": STORAGE_BASTION,
+            "label": STORAGE_BASTION,
             "role": "CF tunnel (bastion.scitex.ai)",
             "type": "bastion",
             "host": "nas",
             "status": _bastion_status("nas"),
         },
-        # bastion-spartan REMOVED 2026-04-27 — UniMelb IT Security flagged
+        # HPC bastion REMOVED 2026-04-27 — UniMelb IT Security flagged
         # cloudflared on the HPC login node as a high-severity detection
         # (see scitex-orochi-private/hpc-etiquette.md Incident 2). Spartan is
         # reached via plain `ssh spartan` (public SSH endpoint) and ProxyJump
@@ -355,25 +369,25 @@ def api_connectivity(request):
     # plain ssh / proxyjump, never via cloudflared.
     raw = [
         # Bastion → host anchors (CF tunnel terminates at machine)
-        ("bastion-mba", "mba", "cf-tunnel"),
-        ("bastion-nas", "nas", "cf-tunnel"),
-        ("bastion-win", "ywata-note-win", "cf-tunnel"),
-        # ywata-note-win reaches all
-        ("ywata-note-win", "nas", "bastion"),
-        ("ywata-note-win", "spartan", "direct"),
-        ("ywata-note-win", "mba", "bastion"),
+        (LAPTOP_BASTION, "mba", "cf-tunnel"),
+        (STORAGE_BASTION, "nas", "cf-tunnel"),
+        ("bastion-win", WORKSTATION, "cf-tunnel"),
+        # The workstation reaches all fleet hosts
+        (WORKSTATION, "nas", "bastion"),
+        (WORKSTATION, "spartan", "direct"),
+        (WORKSTATION, "mba", "bastion"),
         # NAS reaches all (LAN + bastion)
-        ("nas", "ywata-note-win", "tunnel"),
+        ("nas", WORKSTATION, "tunnel"),
         ("nas", "mba", "lan"),
         ("nas", "spartan", "proxyjump"),
         # MBA reaches all (LAN + bastion + ProxyJump)
         ("mba", "nas", "lan"),
-        ("mba", "ywata-note-win", "bastion-win"),
+        ("mba", WORKSTATION, "bastion-win"),
         ("mba", "spartan", "proxyjump"),
         # Spartan reaches via CF bastions
-        ("spartan", "mba", "bastion-mba"),
-        ("spartan", "nas", "bastion-nas"),
-        ("spartan", "ywata-note-win", "bastion-win"),
+        ("spartan", "mba", LAPTOP_BASTION),
+        ("spartan", "nas", STORAGE_BASTION),
+        ("spartan", WORKSTATION, "bastion-win"),
     ]
     edges = [
         {"source": s, "target": t, "status": _edge_status(s, t), "method": method}

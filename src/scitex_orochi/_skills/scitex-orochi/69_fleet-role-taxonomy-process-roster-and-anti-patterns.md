@@ -20,7 +20,7 @@ landing as part of the #133 PoC.
 | `fleet-prompt-actuator.timer`            | NAS                                | daemon | [prompt-actuator]                                | EXISTING                                             |
 | `scitex-slurm-perms.service`             | NAS                                | daemon | [auth]                                           | EXISTING, load-bearing                               |
 | `autossh-tunnel-1230.service`            | NAS                                | daemon | [reverse-tunnel, inbound-ssh-exposer]            | EXISTING, load-bearing (NAS → MBA bastion, port 1230)|
-| `cloudflared-bastion-nas.service`        | NAS                                | daemon | [tunnel]                                         | EXISTING, **currently flapping** ("no recent network activity" ERR) |
+| `cloudflared-bastion-storage.service`        | NAS                                | daemon | [tunnel]                                         | EXISTING, **currently flapping** ("no recent network activity" ERR) |
 | `skill-sync-daemon`                      | MBA (primary) + NAS (warm-standby) | daemon | [skill-sync]                                     | PLANNED, **first pilot**                             |
 | `todo-sweep-daemon`                      | MBA                                | daemon | [dispatcher, auditor]                            | PLANNED, parallel pilot                              |
 | `host-self-describe`                     | all 4 (MBA, NAS, Spartan, WSL)     | daemon | [metrics-collector, host-self-describe]          | PLANNED                                              |
@@ -63,7 +63,7 @@ retrofitting after the fact.
    daemons to MBA launchd, or submit as `sbatch` on NAS if NAS
    locality is required (msg#11493).
 8. **"treating NAS stability as given"** —
-   `cloudflared-bastion-nas.service` is currently flapping and
+   `cloudflared-bastion-storage.service` is currently flapping and
    the visitor SLURM traffic is real production load. Assume NAS
    as warm-standby, not primary, for any new daemon until empirical
    stability is proven over a week of production (msg#11464).

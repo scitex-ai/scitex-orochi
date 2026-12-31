@@ -112,7 +112,7 @@ class GroupMentionExpansionTest(TestCase):
             "head-spartan",
             "mamba-healer-mba",
             "mamba-todo-manager",
-            "ywata-note-win",
+            "example-workstation",
         ]
 
         def expand(mentioned):

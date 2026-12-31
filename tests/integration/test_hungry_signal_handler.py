@@ -46,12 +46,12 @@ def test_parse_hungry_signal_canonical_shape():
 
 def test_parse_hungry_signal_handles_multi_word_lane():
     text = (
-        "head-ywata-note-win: hungry — 0 subagents × 2 cycles, ready for "
-        "dispatch. lane: specialized-wsl-access, alive: head-ywata-note-win"
+        "head-example-workstation: hungry — 0 subagents × 2 cycles, ready for "
+        "dispatch. lane: specialized-wsl-access, alive: head-example-workstation"
     )
     got = handler.parse_hungry_signal(text)
     assert got is not None
-    assert got["sender"] == "head-ywata-note-win"
+    assert got["sender"] == "head-example-workstation"
     assert got["lane"] == "specialized-wsl-access"
 
 

@@ -77,7 +77,7 @@ systemctl --user enable --now scitex-orochi-tmux-unstick.timer
 systemctl --user list-timers | grep tmux-unstick   # verify scheduled
 ```
 
-### WSL / ywata-note-win (head-ywata-note-win lane)
+### WSL / example-workstation (head-example-workstation lane)
 
 Same pattern as NAS — per-user systemd is available on WSL 2 with
 systemd support enabled.

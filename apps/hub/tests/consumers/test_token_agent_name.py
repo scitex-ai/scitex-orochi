@@ -25,9 +25,9 @@ class WorkspaceTokenAgentNameFieldTest(TestCase):
         wt = WorkspaceToken.objects.create(
             workspace=self.ws,
             label="healer-token",
-            agent_name="mamba-healer-ywata-note-win",
+            agent_name="mamba-healer-example-workstation",
         )
-        self.assertEqual(wt.agent_name, "mamba-healer-ywata-note-win")
+        self.assertEqual(wt.agent_name, "mamba-healer-example-workstation")
 
     def test_agent_name_persisted_and_retrieved(self):
         wt = WorkspaceToken.objects.create(
@@ -40,10 +40,10 @@ class WorkspaceTokenAgentNameFieldTest(TestCase):
 
     def test_two_tokens_can_have_different_agent_names(self):
         t1 = WorkspaceToken.objects.create(
-            workspace=self.ws, label="t1", agent_name="head-ywata-note-win"
+            workspace=self.ws, label="t1", agent_name="head-example-workstation"
         )
         t2 = WorkspaceToken.objects.create(
-            workspace=self.ws, label="t2", agent_name="mamba-healer-ywata-note-win"
+            workspace=self.ws, label="t2", agent_name="mamba-healer-example-workstation"
         )
         self.assertNotEqual(t1.agent_name, t2.agent_name)
 
@@ -67,11 +67,11 @@ class ResolveWorkspaceTokenAgentNameTest(TestCase):
         wt = WorkspaceToken.objects.create(
             workspace=self.ws,
             label="pinned",
-            agent_name="mamba-healer-ywata-note-win",
+            agent_name="mamba-healer-example-workstation",
         )
         result = self._resolve(wt.token)
         self.assertIsNotNone(result)
-        self.assertEqual(result["agent_name"], "mamba-healer-ywata-note-win")
+        self.assertEqual(result["agent_name"], "mamba-healer-example-workstation")
 
     def test_invalid_token_returns_none(self):
         result = self._resolve("nonexistent-token-xyz")

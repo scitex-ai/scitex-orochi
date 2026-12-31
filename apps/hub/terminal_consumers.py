@@ -38,6 +38,8 @@ from typing import Optional
 
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 
+from .fleet_site import TERMINAL_HOSTS, TERMINAL_USER
+
 log = logging.getLogger("orochi.terminal")
 
 # Whitelist of target hosts the hub will open a PTY/SSH to. ``local``
@@ -45,24 +47,10 @@ log = logging.getLogger("orochi.terminal")
 # using the hub's existing ``~/.ssh/config`` + key material. Keep this
 # short — the web-terminal is a debugging surface, not a general-purpose
 # tunnel gateway.
-TERMINAL_HOST_WHITELIST = {
-    "local",
-    "mba",
-    "nas",
-    "spartan",
-    "ywata-note-win",
-    "localhost",
-}
+TERMINAL_HOST_WHITELIST = {"local", "localhost", *TERMINAL_HOSTS}
 
-# Per-host username override. When None the hub's own whoami is used
-# (falls back to ``ywatanabe`` — the canonical fleet identity).
-TERMINAL_HOST_USERS = {
-    "mba": "ywatanabe",
-    "nas": "ywatanabe",
-    "spartan": "ywatanabe",
-    "ywata-note-win": "ywatanabe",
-    "localhost": None,
-}
+# Apply the deployment login to its explicitly listed fleet hosts.
+TERMINAL_HOST_USERS = dict.fromkeys(TERMINAL_HOSTS, TERMINAL_USER)
 
 
 class TerminalConsumer(AsyncJsonWebsocketConsumer):
@@ -229,7 +217,7 @@ class TerminalConsumer(AsyncJsonWebsocketConsumer):
             ) from e
 
         username = TERMINAL_HOST_USERS.get(self.host) or os.environ.get(
-            "USER", "ywatanabe"
+            "USER"
         )
         # Rely on the hub's ~/.ssh/config + key material. known_hosts is
         # disabled for the MVP — fleet hosts may rotate keys between

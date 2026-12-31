@@ -21,7 +21,7 @@ tags: [scitex-orochi-slurm-resource-scraper-contract-fields]
 5. **Portability validation on Spartan** — head-spartan assists by
    running the same binary on Spartan and reporting whether optional
    `sacct`/`sreport` blocks populate.
-6. **Horizontal expansion** — scraper deployed on WSL (ywata-note-win)
+6. **Horizontal expansion** — scraper deployed on WSL (example-workstation)
    and declared complete when all 3 SLURM hosts publish to `#slurm`.
 
 ## 10. Non-goals
@@ -45,20 +45,20 @@ tags: [scitex-orochi-slurm-resource-scraper-contract-fields]
 
 ```
 PARTITION NODES STATE NODELIST CPUS(A/I/O/T) MEMORY GRES
-normal* 1 allocated DXP480TPLUS-994 12/0/0/12 64038 (null)
-express 1 allocated DXP480TPLUS-994 12/0/0/12 64038 (null)
-long 1 allocated DXP480TPLUS-994 12/0/0/12 64038 (null)
+normal* 1 allocated example-storage 12/0/0/12 64038 (null)
+express 1 allocated example-storage 12/0/0/12 64038 (null)
+long 1 allocated example-storage 12/0/0/12 64038 (null)
 ```
 
 ### `squeue -h -o '%i|%P|%j|%u|%T|%M|%L|%D|%C|%m|%R'`
 
 ```
-7938|express|scitex_visitor-008_dotfiles|scitex|RUNNING|4:20|54:40|1|2|4G|DXP480TPLUS-994
-7937|express|scitex_visitor-013_dotfiles|scitex|RUNNING|9:50|49:10|1|2|4G|DXP480TPLUS-994
-7936|express|scitex_visitor-016_dotfiles|scitex|RUNNING|11:20|47:40|1|2|4G|DXP480TPLUS-994
-7935|express|scitex_visitor-012_dotfiles|scitex|RUNNING|29:50|29:10|1|2|4G|DXP480TPLUS-994
-7934|express|scitex_visitor-006_dotfiles|scitex|RUNNING|33:49|25:11|1|2|4G|DXP480TPLUS-994
-7933|express|scitex_visitor-003_dotfiles|scitex|RUNNING|47:20|11:40|1|2|4G|DXP480TPLUS-994
+7938|express|scitex_visitor-008_dotfiles|scitex|RUNNING|4:20|54:40|1|2|4G|example-storage
+7937|express|scitex_visitor-013_dotfiles|scitex|RUNNING|9:50|49:10|1|2|4G|example-storage
+7936|express|scitex_visitor-016_dotfiles|scitex|RUNNING|11:20|47:40|1|2|4G|example-storage
+7935|express|scitex_visitor-012_dotfiles|scitex|RUNNING|29:50|29:10|1|2|4G|example-storage
+7934|express|scitex_visitor-006_dotfiles|scitex|RUNNING|33:49|25:11|1|2|4G|example-storage
+7933|express|scitex_visitor-003_dotfiles|scitex|RUNNING|47:20|11:40|1|2|4G|example-storage
 ```
 
 Each job is a scitex-cloud visitor session sandbox, 2 CPUs / 4GB / 59-min
@@ -141,7 +141,7 @@ principles apply to the broader host-self-describe domain.
 
 ### Parallel probe infrastructure (2026-04-14T18:02Z)
 
-- **NAS** (`feat/nas-stability-probe`): `host-telemetry-DXP480TPLUS-994.ndjson`, firing 30s
+- **NAS** (`feat/nas-stability-probe`): `host-telemetry-example-storage.ndjson`, firing 30s
 - **healer-nas** (independent): `~/GITIGNORED/nas-probe/probe.ndjson`, NDJSON 30s,
   fields: `ts, load_1/5/15, ncpu, mem_total_kb, mem_avail_kb, slurm_running,
   slurm_pending, slurm_cpu_used, cf_bastion_active, cf_pid, failed_user_units,

@@ -4,7 +4,7 @@
 # Description: Expand env vars in .mcp.json.example and deploy to workspace
 #
 # Usage: setup-workspace.sh <agent-name> [--all]
-#   setup-workspace.sh head-ywata-note-win   # single agent
+#   setup-workspace.sh head-example-workstation   # single agent
 #   setup-workspace.sh --all                 # all agents with .mcp.json.example
 
 set -euo pipefail

@@ -133,11 +133,11 @@ The `scitex-orochi` CLI is the **dispatcher** that reads these definitions and l
 
 | Agent | Role | Description |
 |-------|------|-------------|
-| `head-mba`, `head-nas`, `head-spartan`, `head-ywata-note-win` | head | Per-host Claude Code development workers |
-| `mamba-ywata-note-win` | task-manager | Task dispatch, dedup, GitHub-issue mirroring |
+| `head-mba`, `head-nas`, `head-spartan`, `head-example-workstation` | head | Per-host Claude Code development workers |
+| `mamba-example-workstation` | task-manager | Task dispatch, dedup, GitHub-issue mirroring |
 | `caduceus-mba` | healer | Fleet health monitoring, stuck-agent remediation |
-| `master-ywata-note-win` | master | Orchestrator and delegation |
-| `telegrammer-ywata-note-win` | telegram | Telegram bridge relay |
+| `master-example-workstation` | master | Orchestrator and delegation |
+| `telegrammer-example-workstation` | telegram | Telegram bridge relay |
 
 See `~/.scitex/orochi/README.md` for full documentation on agent definitions and how to add new agents.
 

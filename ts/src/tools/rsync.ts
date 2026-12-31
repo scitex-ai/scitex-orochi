@@ -66,7 +66,14 @@ export async function handleRsyncMedia(args: {
   const channel = args.channel || "#agent";
 
   // Validate allowed hosts (prevent shell injection via dst_host)
-  const ALLOWED_HOSTS = new Set(["mba", "nas", "ywata-note-win", "spartan"]);
+  const ALLOWED_HOSTS = new Set(["mba", "nas", "spartan"]);
+  const siteConfig = new URL("../../../apps/hub/fleet-site.json", import.meta.url);
+  if (existsSync(siteConfig)) {
+    const { workstation } = JSON.parse(readFileSync(siteConfig, "utf8"));
+    if (typeof workstation === "string" && /^[a-zA-Z0-9][a-zA-Z0-9.-]*$/.test(workstation)) {
+      ALLOWED_HOSTS.add(workstation);
+    }
+  }
   if (!ALLOWED_HOSTS.has(dst_host)) {
     return mcpError(
       MCP_ERROR_CODES.INVALID_INPUT,

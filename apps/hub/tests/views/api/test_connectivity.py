@@ -14,6 +14,7 @@ import time
 from django.contrib.auth.models import User
 from django.test import Client, TestCase
 
+from apps.hub.fleet_site import LAPTOP_BASTION
 from apps.hub.models import Workspace, WorkspaceMember
 from apps.hub.registry import _agents as _reg
 from apps.hub.registry import register_agent
@@ -137,12 +138,12 @@ class ConnectivityApiTest(TestCase):
         self.assertEqual(mba_node["status"], "stale")
 
     def test_bastion_status_tracks_host_machine(self):
-        """bastion-mba status == mba status."""
+        """The laptop bastion tracks its host status."""
         self._reg_agent("head@mba", "mba", idle_secs=30)
         resp = self._get()
         data = resp.json()
         mba_node = next(n for n in data["nodes"] if n["id"] == "mba")
-        bastion_mba = next(n for n in data["nodes"] if n["id"] == "bastion-mba")
+        bastion_mba = next(n for n in data["nodes"] if n["id"] == LAPTOP_BASTION)
         self.assertEqual(mba_node["status"], bastion_mba["status"])
 
     def test_edge_status_tracks_destination(self):

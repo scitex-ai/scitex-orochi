@@ -3,13 +3,13 @@
  *
  * Mirrors the Python ``_collect_agent_metadata._machine.resolve_machine_label`` and
  * ``scripts/client/resolve-hostname`` logic so TS clients produce the same
- * ``mba`` / ``nas`` / ``spartan`` / ``ywata-note-win`` label as the
+ * ``mba`` / ``nas`` / ``spartan`` / ``example-workstation`` label as the
  * Python-side heartbeat.
  *
  * Resolution order (first non-empty wins):
  *   1. Live ``os.hostname()`` (short form), mapped through
  *      ``spec.hostname_aliases`` from ``~/.scitex/orochi/shared/config.yaml``
- *      when an entry matches — e.g. ``Yusukes-MacBook-Air`` → ``mba``.
+ *      when an entry matches — e.g. ``example-laptop`` → ``mba``.
  *   2. Raw short ``os.hostname()`` — if no alias entry matches, use the
  *      live hostname verbatim. This is the proof-of-life identity:
  *      whatever the kernel says this process is running on.
@@ -22,7 +22,7 @@
  *
  * PR#309 flipped priority so ``hostname()`` beats env vars. That fix
  * reintroduced a different regression (ywatanabe msg#16102): raw host
- * names like ``Yusukes-MacBook-Air`` were shown on the Agents dashboard
+ * names like ``example-laptop`` were shown on the Agents dashboard
  * instead of the canonical fleet short name ``mba``, because the TS
  * heartbeat skipped the ``hostname_aliases`` map that the Python
  * resolver had always applied. This module restores alias application

@@ -12,7 +12,7 @@ orochi:
 
   server:
     # WebSocket server location (where orochi-server runs)
-    host: 192.168.11.22
+    host: 127.0.0.1
 
     # Stable instance (production -- never break)
     # Django ASGI serves both HTTP and WebSocket on the same port (8559)

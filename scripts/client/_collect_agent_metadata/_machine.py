@@ -17,7 +17,7 @@ Resolution chain (first wins):
 This matches config._host.resolve_hostname() on the sac side and the
 shared/scripts/resolve-hostname helper used by bootstrap + shell
 scripts, so the hub always sees a consistent "mba" / "nas" / "spartan"
-/ "ywata-note-win" regardless of raw OS hostname.
+/ "example-workstation" regardless of raw OS hostname.
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def resolve_machine_label() -> str:
 
     1. ``hostname_aliases[gethostname().split('.')[0]]`` from
        ``~/.scitex/orochi/shared/config.yaml`` — canonical per-fleet
-       mapping (e.g. ``Yusukes-MacBook-Air`` → ``mba``).
+       mapping (e.g. ``example-laptop`` → ``mba``).
     2. Raw ``socket.gethostname().split('.')[0]`` — if the live hostname
        is not aliased in config, fall through to it directly. This is
        the proof-of-life identity: whatever the kernel says this

@@ -32,7 +32,7 @@ def build_agent_name(role: str, user: str, host: str) -> str:
 
     Format: orochi-agent:<role>:<user>@<host>
     Examples:
-        orochi-agent:master:ywatanabe@ywata-note-win
+        orochi-agent:master:ywatanabe@example-workstation
         orochi-agent:head:ywatanabe@nas
         orochi-agent:sub:ywatanabe@nas:docker-build
     """

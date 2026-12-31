@@ -412,7 +412,7 @@ export function buildResourceCard(k) {
   return html;
 }
 
-/* todo#337: friendly canonical names so DXP480TPLUS-994 shows as "nas" etc.
+/* todo#337: friendly canonical names so example-storage shows as "nas" etc.
  *
  * msg#17472 — the alias map used to be hard-coded here (resources tab
  * local). Consolidated to ``HOSTNAME_ALIASES`` in ``app/utils.ts`` so

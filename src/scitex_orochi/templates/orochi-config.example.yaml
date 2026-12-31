@@ -8,7 +8,7 @@
 orochi:
   server:
     # WebSocket server location (where orochi-server runs)
-    host: 192.168.0.100
+    host: 192.0.2.10
     ws_port: 9559
     dashboard_port: 8559
     # Public domain (optional, for HTTPS dashboard access)
@@ -17,8 +17,8 @@ orochi:
   master:
     # The orchestrator agent -- receives user messages, delegates to heads
     # Name format: orochi-agent:<role>:<user>@<host>
-    host: ywata-note-win
-    user: ywatanabe  # defaults to current unix user if omitted
+    host: example-workstation
+    user: example-user  # defaults to current unix user if omitted
     model: opus[1m]
     channels: ["#general", "#orchestrator"]
 
@@ -27,14 +27,14 @@ orochi:
     # Name format: orochi-agent:head:<user>@<host>
     - ssh: "ssh server1"
       host: server1
-      user: ywatanabe
+      user: example-user
       model: opus[1m]
       channels: ["#general", "#deploy"]
       workdir: ~/proj
 
     - ssh: "ssh gpu-box"
       host: gpu-box
-      user: ywatanabe
+      user: example-user
       model: sonnet
       channels: ["#general", "#research"]
       workdir: ~/proj

@@ -96,7 +96,7 @@ Option 1 is the cleanest; tracked as a follow-up for `fleet-health-daemon` Phase
 - Subagent task results or return values — those stay in the parent's conversation, not pushed to the hub.
 - Subagent error details — only `status: "failed"` is surfaced; the error message is visible to the parent but not to the dashboard. Parent decides whether to relay via `#escalation` separately if the failure is critical.
 - Non-`Agent`-tool subprocesses — `Task`, background `Bash` with `run_in_background: true`, etc. are out of scope for this discipline. Only the `Agent` tool (which spawns Claude subagents) is tracked. Hub's scope is "Claude subagents the fleet is running", not "any child process".
-- Verification that the dashboard actually renders the pushed state — that's the dashboard UI's job (agents-tab.js + activity-tab.js already have subagent badge + expandable list per head-ywata-note-win msg#11887).
+- Verification that the dashboard actually renders the pushed state — that's the dashboard UI's job (agents-tab.js + activity-tab.js already have subagent badge + expandable list per head-example-workstation msg#11887).
 
 ## Related
 

@@ -72,6 +72,8 @@ import time
 from pathlib import Path
 from typing import Optional
 
+from .fleet_site import WORKSTATION
+
 log = logging.getLogger("orochi.auto_dispatch")
 
 # ---------------------------------------------------------------------------
@@ -84,7 +86,7 @@ LANE_FOR_HOST: dict[str, str] = {
     "mba": "infrastructure",
     "nas": "hub-admin",
     "spartan": "specialized-domain",
-    "ywata-note-win": "specialized-wsl-access",
+    WORKSTATION: "specialized-wsl-access",
 }
 
 # Sender name used when the hub writes the auto-dispatch message into a

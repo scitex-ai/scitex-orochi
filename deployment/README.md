@@ -67,17 +67,17 @@ half-route traffic to a backend the second connector can't reach.
 | Tunnel ID | Host | Role | Service config |
 | --- | --- | --- | --- |
 | `c1fddc4d-13d9-4606-a2d9-ffeaa3e8c337` | **mba** (canonical prod) | Routes `scitex-lab.scitex-orochi.com → http://localhost:8559` (colima-bridged docker container `orochi-server-stable`). | LaunchDaemon `com.cloudflare.cloudflared` (homebrew). Lives at `/Library/LaunchDaemons/com.cloudflare.cloudflared.plist`. |
-| `bc461e9d-e4fc-4c3d-addb-1f0ac5f2acaa` | **ywata-note-win** (standby) | Currently registered but **not** routing the dashboard hostname (`total_requests=0` since boot). Available to take over by adding the dashboard ingress in the CF dashboard and disabling the mba tunnel. | systemd-style autostart on WSL2; runs from `~/.local/bin/cloudflared tunnel run --token …`. |
+| `bc461e9d-e4fc-4c3d-addb-1f0ac5f2acaa` | **example-workstation** (standby) | Currently registered but **not** routing the dashboard hostname (`total_requests=0` since boot). Available to take over by adding the dashboard ingress in the CF dashboard and disabling the mba tunnel. | systemd-style autostart on WSL2; runs from `~/.local/bin/cloudflared tunnel run --token …`. |
 
 `Makefile:100` hard-pins `PROD_HOST := mba` and assumes the canonical
-tunnel above. If you need to fail over to ywata-note-win:
+tunnel above. If you need to fail over to example-workstation:
 
 1. Cloudflare Zero Trust → Tunnels → `c1fddc4d` → pause / disable
    ingress to dashboard.
 2. Same dashboard → `bc461e9d` → add public hostname
    `scitex-lab.scitex-orochi.com → http://localhost:8559`.
-3. Update `Makefile:100` `PROD_HOST := ywata-note-win` (or pass
-   `make PROD_HOST=ywata-note-win prod-deploy`).
+3. Update `Makefile:100` `PROD_HOST := example-workstation` (or pass
+   `make PROD_HOST=example-workstation prod-deploy`).
 4. `scripts/client/install-colima-caffeinate.sh` is a no-op on WSL2 —
    the failover host doesn't have the colima-suspend failure mode.
 
