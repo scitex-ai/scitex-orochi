@@ -16,10 +16,10 @@ substitutes per-host details and installs the result under
 
 | Token | Meaning | Example |
 |---|---|---|
-| `@SAC@` | Absolute path to the `sac` CLI | `/Users/ywatanabe/.venv/bin/scitex-agent-container` |
-| `@AGENT_META@` | Absolute path to `collect_agent_metadata.py` | `/Users/ywatanabe/.scitex/orochi/shared/scripts/collect_agent_metadata.py` |
+| `@SAC@` | Absolute path to the `sac` CLI | `/Users/<user>/.venv/bin/scitex-agent-container` |
+| `@AGENT_META@` | Absolute path to `collect_agent_metadata.py` | `/Users/<user>/.scitex/orochi/shared/scripts/collect_agent_metadata.py` |
 | `@CANONICAL_HOST@` | Fleet label | `mba` |
-| `@HOME@` | Absolute `$HOME` | `/Users/ywatanabe` |
+| `@HOME@` | Absolute `$HOME` | `/Users/<user>` |
 
 ## Environment
 

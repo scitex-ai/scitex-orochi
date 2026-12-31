@@ -1,7 +1,6 @@
 #!/bin/bash
 # -*- coding: utf-8 -*-
 # Timestamp: "2026-04-02 (ywatanabe)"
-# File: /home/ywatanabe/proj/scitex-orochi/scripts/health-check.sh
 # Description: Orochi health checker -- visualizes connection status across all machines
 
 set -uo pipefail

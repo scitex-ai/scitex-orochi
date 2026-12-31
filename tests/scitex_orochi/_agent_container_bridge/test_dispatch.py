@@ -239,12 +239,12 @@ def test_remote_home_dir_parses_last_path_line_from_chatty_bashrc(ssh_shim):
     """Chatty bashrc prepends noise; we pick the last '/'-line."""
     # Arrange
     ssh_shim.set(
-        stdout="Dashboard started in background\nsome warning\n/home/yw\n", rc=0
+        stdout="Dashboard started in background\nsome warning\n/home/<user>\n", rc=0
     )
     # Act
     got = _remote_home_dir("yw@host", [])
     # Assert
-    assert got == "/home/yw"
+    assert got == "/home/<user>"
 
 
 def test_remote_home_dir_raises_on_nonzero_ssh_rc(ssh_shim):
@@ -275,7 +275,7 @@ def test_remote_home_dir_raises_when_stdout_lacks_path_line(ssh_shim):
 @pytest.fixture
 def mcp_file(tmp_path):
     p = tmp_path / "mcp-a.json"
-    p.write_text('{"args":["/home/yw/ts/mcp_channel.ts"]}')
+    p.write_text('{"args":["/home/<user>/ts/mcp_channel.ts"]}')
     return p
 
 
@@ -330,7 +330,7 @@ def test_scp_rewrites_home_prefix_to_remote_for_cross_platform(ssh_shim, mcp_fil
     """If dispatcher home != remote home, body is rewritten before transfer."""
     # Arrange
     dispatcher_home = str(Path.home())
-    remote_home = "/Users/yw"  # darwin
+    remote_home = "/Users/<user>"  # darwin
     mcp_file.write_text(f'{{"args":["{dispatcher_home}/ts/mcp_channel.ts"]}}')
     ssh_shim.set(stdout=f"{remote_home}\n", rc=0)
     # Act

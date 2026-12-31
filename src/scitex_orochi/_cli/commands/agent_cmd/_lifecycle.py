@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import subprocess
 import time
-from pathlib import Path
 
 import click
 
@@ -100,12 +99,14 @@ def _launch_agent(name: str, dry_run: bool = False, force: bool = False) -> bool
         if ssh:
             # scp CLAUDE.md to remote workspace
             target = f"{user}@{host}" if user else host
-            expanded_ws = workspace.replace(
-                "~", f"/home/{user}" if user else str(Path.home())
-            )
             subprocess.run(
-                f"scp -o ConnectTimeout=5 {orochi_claude_md} {target}:{expanded_ws}/CLAUDE.md",
-                shell=True,
+                [
+                    "scp",
+                    "-o",
+                    "ConnectTimeout=5",
+                    str(orochi_claude_md),
+                    f"{target}:{workspace}/CLAUDE.md",
+                ],
                 capture_output=True,
                 timeout=15,
             )

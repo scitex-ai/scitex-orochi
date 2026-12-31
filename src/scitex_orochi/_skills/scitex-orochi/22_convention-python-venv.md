@@ -61,7 +61,7 @@ ln -snf ~/.venv .venv
 # 4. Verify
 source .venv/bin/activate
 python -c "import sys; print(sys.executable)"
-# → /home/the operator/.venv-3.11/bin/python (not /home/the operator/proj/<package>/.venv/bin/python)
+# → $HOME/.venv-3.11/bin/python (not $HOME/proj/<package>/.venv/bin/python)
 ```
 
 Never write step 3 as `rm -rf .venv && ln -snf ...` in a script. The `[ -e .venv ]` guard is mandatory — blowing away someone's half-working venv is a destructive operation.
