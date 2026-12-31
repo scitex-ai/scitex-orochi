@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.18.0] - 2027-01-01
 
+設定ファイルにあった秘密の初期値を無くしました。自分で動かしている方は、自分の値を設定してください。前の版の初期値のままの方は、新しい値に替えてください。
+
+We removed default secrets from the configuration files. If you run your own instance, configure your own values. If you still use the defaults from the previous release, replace them with new values.
+
 - 起動には自分の設定が必要になりました（[設定の名前の一覧と作り方](README.md#required-django-and-docker-compose-settings)）。
 
 ## [0.17.0] - 2026-06-20

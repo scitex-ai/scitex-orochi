@@ -205,6 +205,10 @@ variables. The full list is documented in
 
 ### Required Django and Docker Compose settings
 
+設定ファイルにあった秘密の初期値を無くしました。自分で動かしている方は、自分の値を設定してください。前の版の初期値のままの方は、新しい値に替えてください。
+
+We removed default secrets from the configuration files. If you run your own instance, configure your own values. If you still use the defaults from the previous release, replace them with new values.
+
 | Setting | Required for | How to get it |
 |---|---|---|
 | `DJANGO_SECRET_KEY` | Django and both Compose deployments | Generate a random value with `python -c 'import secrets; print(secrets.token_urlsafe(48))'`. Keep the same value across restarts to preserve sessions. |
