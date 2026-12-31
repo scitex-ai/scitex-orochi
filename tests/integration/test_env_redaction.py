@@ -71,8 +71,8 @@ _BYPASS_LINE_CASES: list[tuple[str, str]] = [
     ("API_TOKEN='bbbbbbbbbbbbbbbbbbbbbbbb'", "bbbbbbbbbbbbbbbbbbbbbbbb"),
     # 3. Base64 with + / = (previous alnum-only heuristic missed these).
     (
-        "JWT_SIGNING_SECRET=Zm9vYmFyYmF6cXV4Zm9vYmFyYmF6cXV4Cg==",
-        "Zm9vYmFyYmF6cXV4Zm9vYmFyYmF6cXV4Cg==",
+        "JWT_SIGNING_SECRET=example+signing/key==",
+        "example+signing/key==",
     ),
     (
         "AWS_SESSION_TOKEN=AQoDYXdzEPT//////////wEXAMPLEtc",
@@ -121,17 +121,18 @@ def test_redact_env_line_does_not_over_redact_innocuous_keys() -> None:
 
 
 def test_redact_env_text_strips_pem_blocks() -> None:
+    key_type = "RSA PRIVATE KEY"
     pem = (
         "OK_KEY=foo\n"
-        "-----BEGIN RSA PRIVATE KEY-----\n"
-        "MIIEpAIBAAKCAQEAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
-        "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\n"
-        "-----END RSA PRIVATE KEY-----\n"
+        f"-----BEGIN {key_type}-----\n"
+        "example-private-key-body-line-one\n"
+        "example-private-key-body-line-two\n"
+        f"-----END {key_type}-----\n"
         "OTHER=visible\n"
     )
     out = _redact_env_text(pem)
-    assert "MIIEpAIBA" not in out
-    assert "yyyyyyy" not in out
+    assert "example-private-key-body-line-one" not in out
+    assert "example-private-key-body-line-two" not in out
     assert "BEGIN (REDACTED)" in out
     assert "END (REDACTED)" in out
     assert "OTHER=visible" in out

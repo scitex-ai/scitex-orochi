@@ -33,7 +33,7 @@ concurrency:
 jobs:
   import-smoke:
     name: import-smoke-on-ubuntu-py3-12
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install uv
@@ -70,7 +70,7 @@ jobs:
           .venv/bin/python -c "from scitex_orochi.mcp_server import main as m; from scitex_orochi._server import main as s; assert callable(m) and callable(s)"
   dep-hygiene-smoke:
     name: dep-hygiene-smoke
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install uv
@@ -89,7 +89,7 @@ jobs:
 
   tests:
     name: pytest-matrix-on-ubuntu-py${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -129,7 +129,7 @@ jobs:
 
   audit:
     name: audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

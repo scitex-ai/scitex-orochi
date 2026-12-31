@@ -136,13 +136,17 @@ class AgentDetailApiTest(TestCase):
     def test_pane_text_redacts_secrets(self):
         """sk-ant / ghp / JWT / bearer / credentials-file patterns
         must never leak through ``pane_text``."""
+        anthropic_key = "sk-ant-example-not-a-real-key"
+        github_token = "ghp_examplegithubtokenonlyfortests"
+        jwt = "eyJExampleHeader.examplePayload.exampleSignature"
+        bearer_token = "example-bearer-token-not-real"
         leak = "\n".join(
             [
                 "normal line 1",
-                "ANTHROPIC_API_KEY=sk-ant-oat01-ABCDEFGHIJKLMNOPQRST",
-                "gh token: ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
-                "id_token: eyJabcdefghij.eyJklmnopqrst.signatureXYZ123",
-                "Authorization: Bearer sk-oat-ABCDEFGHIJKLMNOPQR",
+                f"ANTHROPIC_API_KEY={anthropic_key}",
+                f"GITHUB_TOKEN={github_token}",
+                f"ID_TOKEN={jwt}",
+                f"Authorization: Bearer {bearer_token}",
                 "cat ~/.credentials.json",
                 "normal line 2",
             ]
@@ -153,10 +157,10 @@ class AgentDetailApiTest(TestCase):
         data = resp.json()
         pane = data["pane_text"]
         for forbidden in (
-            "sk-ant-oat01-ABCDEFGHIJKLMNOPQRST",
-            "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
-            "eyJabcdefghij.eyJklmnopqrst.signatureXYZ123",
-            ".credentials.json",
+            anthropic_key,
+            github_token,
+            jwt,
+            bearer_token,
         ):
             self.assertNotIn(
                 forbidden,

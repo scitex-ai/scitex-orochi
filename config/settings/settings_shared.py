@@ -6,6 +6,7 @@ as needed. The env-loader ``__init__.py`` dispatches on
 ``SCITEX_OROCHI_ENV`` (per ADR 0002 §1).
 """
 
+import logging
 import os
 from pathlib import Path
 
@@ -81,10 +82,9 @@ if not OROCHI_BUILD_ID:
     except Exception:
         OROCHI_BUILD_ID = ""
 
-SECRET_KEY = os.environ.get(
-    "DJANGO_SECRET_KEY",
-    "django-insecure-change-me-in-production",
-)
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    raise SystemExit("DJANGO_SECRET_KEY")
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() in ("true", "1", "yes")
 
@@ -337,22 +337,19 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 100 * 1024 * 1024  # 100 MB
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024  # 5 MB stream-to-disk threshold
 DATA_UPLOAD_MAX_NUMBER_FIELDS = None  # disable form-field count cap
 
-# ── Web Push (VAPID) — todo#263 ───────────────────────────────────────
-# Generate a keypair with:
-#   python -c "from py_vapid import Vapid01; v=Vapid01(); v.generate_keys(); ..."
-# and inject via the SCITEX_OROCHI_VAPID_* env vars.
+# ── Web Push (VAPID) ───────────────────────────────────────────────────
 SCITEX_OROCHI_VAPID_PUBLIC = os.environ.get("SCITEX_OROCHI_VAPID_PUBLIC", "")
 SCITEX_OROCHI_VAPID_PRIVATE = os.environ.get("SCITEX_OROCHI_VAPID_PRIVATE", "")
 SCITEX_OROCHI_VAPID_SUBJECT = os.environ.get(
     "SCITEX_OROCHI_VAPID_SUBJECT", "mailto:noreply@scitex-orochi.com"
 )
-if not SCITEX_OROCHI_VAPID_PUBLIC or not SCITEX_OROCHI_VAPID_PRIVATE:
-    import logging as _logging
-
-    _logging.getLogger("orochi.push").warning(
-        "VAPID keys not configured — web push notifications disabled. "
-        "Set SCITEX_OROCHI_VAPID_PUBLIC and SCITEX_OROCHI_VAPID_PRIVATE."
-    )
+for _setting, _value in (
+    ("SCITEX_OROCHI_VAPID_PUBLIC", SCITEX_OROCHI_VAPID_PUBLIC),
+    ("SCITEX_OROCHI_VAPID_PRIVATE", SCITEX_OROCHI_VAPID_PRIVATE),
+):
+    if not _value:
+        logging.getLogger("orochi.push").warning("%s", _setting)
+del _setting, _value
 
 # ── Auto-dispatch cooldown (msg#17078 lane A) ─────────────────────────
 # Per-head minimum gap between auto-dispatch DMs. Settings-level override

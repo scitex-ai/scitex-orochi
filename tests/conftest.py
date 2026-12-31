@@ -20,6 +20,7 @@ from pathlib import Path
 import pytest
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
+os.environ.setdefault("DJANGO_SECRET_KEY", "example-django-test-key")
 
 # Force-set (NOT setdefault — pytest-cov already set COVERAGE_FILE to a
 # tmp dir by the time conftest.py loads, so setdefault is a silent no-op).

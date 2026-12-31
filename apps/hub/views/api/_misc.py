@@ -1,6 +1,7 @@
 """Miscellaneous endpoints: config, tool-use events, watchdog alerts,
 connectivity matrix, members, web-push subscribe/unsubscribe."""
 
+from apps.hub.push import vapid_public_key
 from apps.hub.views.api._common import (
     JsonResponse,
     WorkspaceMember,
@@ -451,9 +452,7 @@ def api_push_vapid_key(request):
     ``pushManager.subscribe(...)``. Returns an empty string when push
     is unconfigured so the client can degrade gracefully.
     """
-    return JsonResponse(
-        {"public_key": getattr(settings, "SCITEX_OROCHI_VAPID_PUBLIC", "")}
-    )
+    return JsonResponse({"public_key": vapid_public_key()})
 
 
 @login_required
@@ -466,6 +465,9 @@ def api_push_subscribe(request, slug=None):
     Idempotent on ``endpoint`` (the unique key on the model).
     """
     from apps.hub.models import PushSubscription
+
+    if not vapid_public_key():
+        return JsonResponse({"error": "push unavailable"}, status=503)
 
     try:
         body = json.loads(request.body or "{}")
