@@ -7,6 +7,8 @@
 
 import os
 import sys
+import tomllib
+from pathlib import Path
 
 sys.path.insert(0, os.path.abspath("../../src"))
 
@@ -16,13 +18,9 @@ project = "scitex-orochi"
 copyright = "2026, Yusuke Watanabe"
 author = "Yusuke Watanabe"
 
-# Dynamic version from pyproject.toml
-try:
-    from importlib.metadata import version as _get_version
-
-    release = _get_version("scitex-orochi")
-except Exception:
-    release = "0.0.0"
+# Read the version of the source being documented.
+with (Path(__file__).resolve().parents[2] / "pyproject.toml").open("rb") as pyproject:
+    release = tomllib.load(pyproject)["project"]["version"]
 
 # -- General configuration ---------------------------------------------------
 
@@ -93,6 +91,8 @@ source_suffix = {
 # -- Options for HTML output -------------------------------------------------
 
 html_theme = "sphinx_rtd_theme"
+html_copy_source = False
+html_show_sourcelink = False
 
 html_theme_options = {
     "navigation_depth": 4,

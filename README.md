@@ -203,6 +203,22 @@ variables. The full list is documented in
 | `SCITEX_OROCHI_HTTP_PORT` | Dashboard HTTP port | `8559` |
 | `SCITEX_OROCHI_TOKEN` | Shared agent auth token | _(unset)_ |
 
+### Required Django and Docker Compose settings
+
+設定ファイルにあった秘密の初期値を無くしました。自分で動かしている方は、自分の値を設定してください。前の版の初期値のままの方は、新しい値に替えてください。
+
+We removed default secrets from the configuration files. If you run your own instance, configure your own values. If you still use the defaults from the previous release, replace them with new values.
+
+| Setting | Required for | How to get it |
+|---|---|---|
+| `DJANGO_SECRET_KEY` | Django and both Compose deployments | Generate a random value with `python -c 'import secrets; print(secrets.token_urlsafe(48))'`. Keep the same value across restarts to preserve sessions. |
+| `SCITEX_OROCHI_SCITEX_CLIENT_ID` and `SCITEX_OROCHI_SCITEX_SECRET` | Both Compose deployments | Register your own SciTeX OAuth app and use its client ID and secret. |
+| `SCITEX_OROCHI_GITHUB_WEBHOOK_SECRET` | Stable Compose and GitHub webhook delivery | Generate a separate random value with the command above, then set the same value in the GitHub webhook settings. |
+
+Export the settings in the environment that starts Django or Docker Compose.
+
+Generate your own browser push key pair with `scitex-orochi setup-push --output ./vapid-keys.json`, then set `SCITEX_OROCHI_VAPID_PUBLIC` to `public_key` and `SCITEX_OROCHI_VAPID_PRIVATE` to the base64 body of `private_key` (omit the PEM header and footer).
+
 See [Configuration](docs/configuration.md) for the complete reference.
 
 ---

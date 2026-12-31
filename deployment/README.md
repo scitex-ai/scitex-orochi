@@ -95,7 +95,7 @@ standby's backend is unreachable from its host, half the requests
 return 502 even when the canonical container is healthy. (This was
 the 2026-04-27 incident before the prod-host invariant was clarified.)
 
-See `~/.scitex/orochi/shared/skills/scitex-orochi-private/`:
+See `~/.scitex/skills/orochi/private/scitex-orochi-private/`:
 
 - `infra-deploy-workflow.md` — when to pick which tier
 - `infra-hub-stability.md` — failure modes (ping/pong layers, colima VM suspension, reconnect storms)
@@ -106,5 +106,5 @@ See `~/.scitex/orochi/shared/skills/scitex-orochi-private/`:
 
 - Top-level `Makefile` — `make help` lists every prod / host recipe.
 - `scripts/server/bump-version.sh` — release tagging.
-- `~/.scitex/orochi/shared/skills/scitex-orochi-private/` — the
+- `~/.scitex/skills/orochi/private/scitex-orochi-private/` — the
   operational skill index that backs this directory.

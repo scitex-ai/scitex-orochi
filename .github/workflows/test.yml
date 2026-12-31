@@ -11,7 +11,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -35,7 +35,7 @@ jobs:
     # leaks into a required-import path. Mirrors the playbook's
     # workflow-merge recommendation: a single test.yml runs both unit
     # tests and the import check.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,7 +50,7 @@ jobs:
   llm-eval:
     # LLM-as-judge tests via DeepEval. Runs only when an OPENAI_API_KEY
     # secret is configured on the repository; otherwise the job is skipped.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: test
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     steps:
@@ -74,7 +74,7 @@ jobs:
           pytest tests/ -v -m llm_eval
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Advisory only until existing ruff errors are cleaned up.
     continue-on-error: true
     steps:

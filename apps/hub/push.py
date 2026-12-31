@@ -21,6 +21,13 @@ from django.conf import settings
 log = logging.getLogger("orochi.push")
 
 
+def vapid_public_key() -> str:
+    """Return the public key only when Web Push has both keys."""
+    if not getattr(settings, "SCITEX_OROCHI_VAPID_PRIVATE", ""):
+        return ""
+    return getattr(settings, "SCITEX_OROCHI_VAPID_PUBLIC", "")
+
+
 def _vapid_claims():
     return {"sub": settings.SCITEX_OROCHI_VAPID_SUBJECT}
 
@@ -54,11 +61,9 @@ def send_push_to_subscribers(
     - Deletes stale (404/410) endpoints reported by the push service.
     - Returns the count of attempted deliveries (for tests).
     """
-    public_key = getattr(settings, "SCITEX_OROCHI_VAPID_PUBLIC", "")
-    private_key = getattr(settings, "SCITEX_OROCHI_VAPID_PRIVATE", "")
-    if not public_key or not private_key:
-        log.debug("VAPID not configured — skipping push fan-out")
+    if not vapid_public_key():
         return 0
+    private_key = settings.SCITEX_OROCHI_VAPID_PRIVATE
 
     try:
         from pywebpush import WebPushException, webpush

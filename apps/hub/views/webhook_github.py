@@ -5,7 +5,7 @@ secret configured when creating the webhook. We verify the
 `X-Hub-Signature-256` header before accepting the payload.
 
 Configure in GitHub: URL https://scitex-orochi.com/webhook/github/
-with secret from env var GITHUB_WEBHOOK_SECRET.
+with secret from SCITEX_OROCHI_GITHUB_WEBHOOK_SECRET.
 """
 
 import hashlib
@@ -213,10 +213,13 @@ def github_webhook(request):
     """Receive a GitHub webhook event and broadcast it to the channel."""
     signature = request.headers.get("X-Hub-Signature-256", "")
     if not _verify_signature(request.body, signature):
-        log.warning(
-            "GitHub webhook: invalid or missing signature from %s",
-            request.META.get("REMOTE_ADDR", "?"),
-        )
+        if _WEBHOOK_SECRET:
+            log.warning(
+                "GitHub webhook: invalid or missing signature from %s",
+                request.META.get("REMOTE_ADDR", "?"),
+            )
+        else:
+            log.warning("SCITEX_OROCHI_GITHUB_WEBHOOK_SECRET")
         return HttpResponse("unauthorized", status=401)
 
     event = request.headers.get("X-GitHub-Event", "")

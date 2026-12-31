@@ -1,0 +1,227 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_orochi._server &mdash; scitex-orochi v0.18.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f0c74d41"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+          <a href="../../index.html" class="icon icon-home">
+            scitex-orochi
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#from-pypi">From PyPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#from-source">From Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#requirements">Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_orochi.html">scitex_orochi API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient"><code class="docutils literal notranslate"><span class="pre">OrochiClient</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.__init__"><code class="docutils literal notranslate"><span class="pre">OrochiClient.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.connect"><code class="docutils literal notranslate"><span class="pre">OrochiClient.connect()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.disconnect"><code class="docutils literal notranslate"><span class="pre">OrochiClient.disconnect()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.send"><code class="docutils literal notranslate"><span class="pre">OrochiClient.send()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.heartbeat"><code class="docutils literal notranslate"><span class="pre">OrochiClient.heartbeat()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.start_heartbeat"><code class="docutils literal notranslate"><span class="pre">OrochiClient.start_heartbeat()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.stop_heartbeat"><code class="docutils literal notranslate"><span class="pre">OrochiClient.stop_heartbeat()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.update_status"><code class="docutils literal notranslate"><span class="pre">OrochiClient.update_status()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.subscribe"><code class="docutils literal notranslate"><span class="pre">OrochiClient.subscribe()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.unsubscribe"><code class="docutils literal notranslate"><span class="pre">OrochiClient.unsubscribe()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.query_history"><code class="docutils literal notranslate"><span class="pre">OrochiClient.query_history()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.who"><code class="docutils literal notranslate"><span class="pre">OrochiClient.who()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiClient.listen"><code class="docutils literal notranslate"><span class="pre">OrochiClient.listen()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiServer"><code class="docutils literal notranslate"><span class="pre">OrochiServer</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.OrochiServer.__init__"><code class="docutils literal notranslate"><span class="pre">OrochiServer.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message"><code class="docutils literal notranslate"><span class="pre">Message</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.type"><code class="docutils literal notranslate"><span class="pre">Message.type</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.sender"><code class="docutils literal notranslate"><span class="pre">Message.sender</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.payload"><code class="docutils literal notranslate"><span class="pre">Message.payload</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.id"><code class="docutils literal notranslate"><span class="pre">Message.id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.ts"><code class="docutils literal notranslate"><span class="pre">Message.ts</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.channel"><code class="docutils literal notranslate"><span class="pre">Message.channel</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.content"><code class="docutils literal notranslate"><span class="pre">Message.content</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.mentions"><code class="docutils literal notranslate"><span class="pre">Message.mentions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.to_json"><code class="docutils literal notranslate"><span class="pre">Message.to_json()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.from_json"><code class="docutils literal notranslate"><span class="pre">Message.from_json()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.Message.__init__"><code class="docutils literal notranslate"><span class="pre">Message.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_orochi.html#scitex_orochi.collect_metrics"><code class="docutils literal notranslate"><span class="pre">collect_metrics()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-orochi</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_orochi._server</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <h1>Source code for scitex_orochi._server</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Orochi WebSocket server -- agent communication hub.</span>
+
+<span class="sd">This package was split out from the previous monolithic ``_server.py``.</span>
+<span class="sd">The public surface is unchanged: ``OrochiServer``, ``Agent``, ``log``,</span>
+<span class="sd">and ``main`` are all importable as ``scitex_orochi._server.&lt;name&gt;``.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_orochi._config</span><span class="w"> </span><span class="kn">import</span> <span class="n">GITEA_TOKEN</span><span class="p">,</span> <span class="n">GITEA_URL</span><span class="p">,</span> <span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_orochi._gitea</span><span class="w"> </span><span class="kn">import</span> <span class="n">GiteaClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_orochi._server._base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span><span class="p">,</span> <span class="n">_log_task_exception</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_orochi._server._connection</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConnectionMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_orochi._server._delivery</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeliveryMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_orochi._server._handlers</span><span class="w"> </span><span class="kn">import</span> <span class="n">HandlersMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_orochi._server._lifecycle</span><span class="w"> </span><span class="kn">import</span> <span class="n">LifecycleMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_orochi._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">MessageStore</span>
+
+
+<div class="viewcode-block" id="OrochiServer">
+<a class="viewcode-back" href="../../api/scitex_orochi.html#scitex_orochi.OrochiServer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">OrochiServer</span><span class="p">(</span>
+    <span class="n">LifecycleMixin</span><span class="p">,</span>
+    <span class="n">ConnectionMixin</span><span class="p">,</span>
+    <span class="n">HandlersMixin</span><span class="p">,</span>
+    <span class="n">DeliveryMixin</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Main WebSocket server with channel routing and @mention delivery."""</span>
+
+<div class="viewcode-block" id="OrochiServer.__init__">
+<a class="viewcode-back" href="../../api/scitex_orochi.html#scitex_orochi.OrochiServer.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">HOST</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">PORT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">host</span> <span class="o">=</span> <span class="n">host</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">port</span> <span class="o">=</span> <span class="n">port</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">agents</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Agent</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">channels</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"#general"</span><span class="p">:</span> <span class="nb">set</span><span class="p">()}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">store</span> <span class="o">=</span> <span class="n">MessageStore</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_server</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1"># Observer connections (dashboard WebSocket clients)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_observers</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="c1"># Message hooks (callables invoked after each channel message)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_message_hooks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># Gitea client</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gitea</span> <span class="o">=</span> <span class="n">GiteaClient</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="n">GITEA_URL</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="n">GITEA_TOKEN</span><span class="p">)</span>
+        <span class="c1"># Telegram bridge reference (set by main after setup)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">telegram_bridge</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1"># Workspace store (initialized after store.open)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">workspaces</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1"># Background reaper task for stale agents</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_reaper_task</span><span class="p">:</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Task</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+</div>
+
+
+
+<span class="c1"># Backward compatibility: import main from _main module</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">scitex_orochi._main</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span> <span class="k">as</span> <span class="n">_main</span>
+
+    <span class="n">_main</span><span class="p">()</span>
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"Agent"</span><span class="p">,</span>
+    <span class="s2">"OrochiServer"</span><span class="p">,</span>
+    <span class="s2">"_log_task_exception"</span><span class="p">,</span>
+    <span class="s2">"log"</span><span class="p">,</span>
+    <span class="s2">"main"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

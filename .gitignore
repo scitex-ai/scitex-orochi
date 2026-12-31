@@ -19,6 +19,10 @@ GITIGNORED/
 .pytest_cache/
 .ruff_cache/
 
+# Sphinx build metadata
+.doctrees/
+.buildinfo
+
 # Coverage — including the per-process subprocess-coverage shards the
 # conftest emits (.coverage.<host>.pid<N>.<rand>). These are build
 # artifacts; a stray shard was committed before this rule existed.
@@ -37,3 +41,4 @@ media/
 docs/to_claude/
 logs/
 .playwright-cli/
+.worktrees/
