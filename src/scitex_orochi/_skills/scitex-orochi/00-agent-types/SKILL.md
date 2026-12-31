@@ -1,7 +1,6 @@
 <!-- ---
 -- Timestamp: 2026-04-17 00:38:46
 -- Author: ywatanabe
--- File: /home/ywatanabe/proj/scitex-orochi/src/scitex_orochi/_skills/scitex-orochi/00-agent-types/README.md
 -- --- -->
 
 # Agent Types — Guidelines Only

@@ -1,7 +1,6 @@
 <!-- ---
 !-- Timestamp: 2026-04-20
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/scitex-orochi/docs/why-orochi.md
 !-- --- -->
 
 # Why Orochi

@@ -53,8 +53,12 @@ this deployment.
 ### MBA (head-mba lane)
 
 ```
-ln -sf ~/proj/scitex-orochi/deployment/fleet/launchd/com.scitex.orochi.tmux-unstick.plist \
-       ~/Library/LaunchAgents/com.scitex.orochi.tmux-unstick.plist
+# Run from the scitex-orochi source directory.
+repo=$(pwd -P)
+mkdir -p "$HOME/Library/LaunchAgents" "$HOME/.scitex/orochi/logs"
+sed -e "s|@HOME@|$HOME|g" -e "s|@REPO@|$repo|g" \
+    deployment/fleet/launchd/com.scitex.orochi.tmux-unstick.plist \
+    > "$HOME/Library/LaunchAgents/com.scitex.orochi.tmux-unstick.plist"
 launchctl load -w ~/Library/LaunchAgents/com.scitex.orochi.tmux-unstick.plist
 launchctl list | grep tmux-unstick   # verify loaded
 ```

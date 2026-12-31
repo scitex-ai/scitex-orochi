@@ -14,10 +14,8 @@
   available). See deployment/fleet/tmux-unstick-README.md for the full
   deployment matrix.
 
-  Install (one-time, manual):
-    ln -s ~/proj/scitex-orochi/deployment/fleet/launchd/com.scitex.orochi.tmux-unstick.plist \
-          ~/Library/LaunchAgents/com.scitex.orochi.tmux-unstick.plist
-    launchctl load -w ~/Library/LaunchAgents/com.scitex.orochi.tmux-unstick.plist
+  Install: render @HOME@ and @REPO@ as described in
+  deployment/fleet/tmux-unstick-README.md.
 
   Verify:
     launchctl list | grep tmux-unstick
@@ -32,7 +30,7 @@
   <array>
     <string>/bin/bash</string>
     <string>-lc</string>
-    <string>exec /Users/ywatanabe/proj/scitex-orochi/deployment/fleet/tmux-unstick.sh --once</string>
+    <string>exec &quot;@REPO@/deployment/fleet/tmux-unstick.sh&quot; --once</string>
   </array>
 
   <key>StartInterval</key>
@@ -45,24 +43,24 @@
   <integer>10</integer>
 
   <key>WorkingDirectory</key>
-  <string>/Users/ywatanabe</string>
+  <string>@HOME@</string>
 
   <key>StandardOutPath</key>
-  <string>/Users/ywatanabe/.scitex/orochi/logs/tmux-unstick.launchd.out.log</string>
+  <string>@HOME@/.scitex/orochi/logs/tmux-unstick.launchd.out.log</string>
 
   <key>StandardErrorPath</key>
-  <string>/Users/ywatanabe/.scitex/orochi/logs/tmux-unstick.launchd.err.log</string>
+  <string>@HOME@/.scitex/orochi/logs/tmux-unstick.launchd.err.log</string>
 
   <key>EnvironmentVariables</key>
   <dict>
     <key>PATH</key>
     <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/sbin:/usr/sbin:/sbin</string>
     <key>HOME</key>
-    <string>/Users/ywatanabe</string>
+    <string>@HOME@</string>
     <key>LANG</key>
     <string>en_US.UTF-8</string>
     <key>LOG_FILE</key>
-    <string>/Users/ywatanabe/.scitex/orochi/logs/tmux-unstick.ndjson</string>
+    <string>@HOME@/.scitex/orochi/logs/tmux-unstick.ndjson</string>
   </dict>
 </dict>
 </plist>

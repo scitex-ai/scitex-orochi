@@ -69,7 +69,7 @@ if [[ ! -f "${TEMPLATE}" ]]; then
 fi
 
 USERNAME="${USER:-$(/usr/bin/id -un)}"
-HOMEDIR="${HOME:-/Users/${USERNAME}}"
+HOMEDIR="${HOME:?HOME}"
 
 # Render template with current username + home so logs land in the
 # right place for whoever runs the installer.

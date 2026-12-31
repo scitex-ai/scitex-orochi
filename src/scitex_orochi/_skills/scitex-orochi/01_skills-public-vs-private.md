@@ -51,7 +51,7 @@ form describes *operational recipes on named infrastructure*.
 
 Added to this public skill index in PR #224. Audit (2026-04-18) found
 it referenced `mba`, `orochi-server-stable`, the Cloudflare zone ID,
-and mba-specific `/Users/` paths. Moved to
+and machine-specific home paths. Moved to
 `~/.scitex/skills/orochi/private/scitex-orochi-private/infra-hub-docker-disk-full.md`,
 index entry dropped from public SKILL.md. Lesson: audit for
 fleet-internal nouns **before** adding a public skill entry.

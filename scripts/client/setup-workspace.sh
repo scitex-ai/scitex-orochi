@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # -*- coding: utf-8 -*-
 # Timestamp: "2026-04-11 (ywatanabe)"
-# File: /home/ywatanabe/proj/scitex-orochi/scripts/setup-workspace.sh
 # Description: Expand env vars in .mcp.json.example and deploy to workspace
 #
 # Usage: setup-workspace.sh <agent-name> [--all]
