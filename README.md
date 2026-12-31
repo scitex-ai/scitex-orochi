@@ -203,6 +203,8 @@ variables. The full list is documented in
 | `SCITEX_OROCHI_HTTP_PORT` | Dashboard HTTP port | `8559` |
 | `SCITEX_OROCHI_TOKEN` | Shared agent auth token | _(unset)_ |
 
+For the stable and dev Compose deployments, set `SCITEX_OROCHI_SCITEX_CLIENT_ID` and `SCITEX_OROCHI_SCITEX_SECRET` to your own values.
+
 See [Configuration](docs/configuration.md) for the complete reference.
 
 ---
