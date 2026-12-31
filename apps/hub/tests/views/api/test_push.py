@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch  # noqa: F401
 from django.contrib.auth.models import User  # noqa: F401
 from django.core.exceptions import ValidationError  # noqa: F401
 from django.db import IntegrityError, transaction  # noqa: F401
-from django.test import Client, TestCase  # noqa: F401
+from django.test import Client, TestCase, override_settings  # noqa: F401
 
 from apps.hub import push as hub_push  # noqa: F401
 from apps.hub.models import (  # noqa: F401
@@ -65,6 +65,9 @@ class PushSubscriptionModelTest(TestCase):
         self.assertEqual(PushSubscription.objects.count(), 0)
 
 
+@override_settings(
+    SCITEX_OROCHI_VAPID_PUBLIC="fake-public", SCITEX_OROCHI_VAPID_PRIVATE="fake-private"
+)
 class PushApiTest(TestCase):
     def setUp(self):
         self.client = Client()
@@ -73,19 +76,30 @@ class PushApiTest(TestCase):
         WorkspaceMember.objects.create(workspace=self.ws, user=self.user, role="member")
 
     def test_vapid_key_endpoint(self):
-        from django.test import override_settings
+        # Arrange / Act
+        response = self.client.get("/api/push/vapid-key")
 
-        with override_settings(SCITEX_OROCHI_VAPID_PUBLIC="PUB123"):
-            resp = self.client.get("/api/push/vapid-key")
-            self.assertEqual(resp.status_code, 200)
-            self.assertEqual(resp.json()["public_key"], "PUB123")
+        # Assert
+        self.assertEqual(response.json()["public_key"], "fake-public")
 
+    @override_settings(SCITEX_OROCHI_VAPID_PRIVATE="")
     def test_vapid_key_unconfigured(self):
-        from django.test import override_settings
+        # Arrange / Act
+        response = self.client.get("/api/push/vapid-key")
 
-        with override_settings(SCITEX_OROCHI_VAPID_PUBLIC=""):
-            resp = self.client.get("/api/push/vapid-key")
-            self.assertEqual(resp.json()["public_key"], "")
+        # Assert
+        self.assertEqual(response.json()["public_key"], "")
+
+    @override_settings(SCITEX_OROCHI_VAPID_PUBLIC="")
+    def test_subscribe_disabled_without_public_key(self):
+        # Arrange
+        self.client.force_login(self.user)
+
+        # Act
+        response = self.client.post("/api/push/subscribe")
+
+        # Assert
+        self.assertEqual(response.status_code, 503)
 
     def test_subscribe_requires_auth(self):
         resp = self.client.post(

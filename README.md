@@ -205,6 +205,8 @@ variables. The full list is documented in
 
 For the stable and dev Compose deployments, set `SCITEX_OROCHI_SCITEX_CLIENT_ID` and `SCITEX_OROCHI_SCITEX_SECRET` to your own values.
 
+Generate your own browser push key pair with `scitex-orochi setup-push --output ./vapid-keys.json`, then set `SCITEX_OROCHI_VAPID_PUBLIC` to `public_key` and `SCITEX_OROCHI_VAPID_PRIVATE` to the base64 body of `private_key` (omit the PEM header and footer).
+
 See [Configuration](docs/configuration.md) for the complete reference.
 
 ---
