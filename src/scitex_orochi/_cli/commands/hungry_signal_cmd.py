@@ -37,6 +37,7 @@ from urllib.error import HTTPError, URLError
 import click
 
 from ._host_ops import (
+    default_machines_yaml,
     load_workspace_token,
     parse_head_machines,
     resolve_self_host,
@@ -49,14 +50,21 @@ DEFAULT_HUB = "https://scitex-orochi.com"
 
 _LANE_MAP = {
     "mba": "infrastructure",
-    "ywata-note-win": "specialized-wsl-access",
     "spartan": "specialized-domain",
     "nas": "hub-admin",
 }
 
 
 def _lane_for(host: str) -> str:
-    return _LANE_MAP.get(host, "")
+    lane = _LANE_MAP.get(host)
+    if lane is not None:
+        return lane
+    site_path = default_machines_yaml().parent / "apps/hub/fleet-site.json"
+    try:
+        workstation = json.loads(site_path.read_text()).get("workstation")
+    except FileNotFoundError:
+        return ""
+    return "specialized-wsl-access" if host == workstation else ""
 
 
 # ---------------------------------------------------------------------------

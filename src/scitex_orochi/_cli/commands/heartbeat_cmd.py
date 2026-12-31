@@ -12,7 +12,7 @@ Design rules
 
 Typical usage::
 
-    scitex-orochi heartbeat-push head-ywata-note-win \\
+    scitex-orochi heartbeat-push head-example-workstation \\
         --token $SCITEX_OROCHI_TOKEN \\
         --hub https://scitex-orochi.com \\
         --loop 30

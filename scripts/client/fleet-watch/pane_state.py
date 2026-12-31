@@ -182,7 +182,7 @@ ACTION_MAP: dict[str, str] = {
     # Orochi extensions
     ":mcp_broken":     "restore .mcp.json + restart agent",
     ":auth_error":     "swap credential file + interactive /login",
-    ":quota_exhausted": "swap credential file (e.g. .credentials-ywata1989.json) + /login",
+    ":quota_exhausted": "swap credential file (e.g. .credentials-<account>.json) + /login",
     ":idle_with_paste": "send Enter (if old) or escalate to ywatanabe",
     ":context_warning": "/compact at next safe boundary",
     ":shell_only":     "restart agent via scitex-agent-container",

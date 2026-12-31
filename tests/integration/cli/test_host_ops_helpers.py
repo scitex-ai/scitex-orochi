@@ -16,10 +16,10 @@ MACHINES_YAML_FIXTURE = textwrap.dedent(
     kind: FleetMachineInventory
     machines:
       - canonical_name: mba
-        hostname: Yusukes-MacBook-Air.local
+        hostname: example-laptop.local
         aliases:
           - head-mba
-          - Yusukes-MacBook-Air
+          - example-laptop
         fleet_role:
           role: head
         expected_tmux_sessions:
@@ -48,9 +48,9 @@ def test_parse_all_machines_shape(tmp_path: Path) -> None:
     assert names == ["mba", "nas", "offline-role"]
     mba = ms[0]
     assert mba.role == "head"
-    assert mba.hostname == "Yusukes-MacBook-Air.local"
+    assert mba.hostname == "example-laptop.local"
     assert "head-mba" in mba.aliases
-    assert "Yusukes-MacBook-Air.local" in mba.aliases  # hostname merged into aliases
+    assert "example-laptop.local" in mba.aliases  # hostname merged into aliases
     assert mba.expected_tmux_sessions == ("head-mba", "healer-mba")
 
 

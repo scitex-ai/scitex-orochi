@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 We removed default secrets from the configuration files. If you run your own instance, configure your own values. If you still use the defaults from the previous release, replace them with new values.
 
 - 起動には自分の設定が必要になりました（[設定の名前の一覧と作り方](README.md#required-django-and-docker-compose-settings)）。
+- The TypeScript client defaults to `127.0.0.1`. If you self-host, set `SCITEX_OROCHI_HOST` to your server address.
 
 ## [0.17.0] - 2026-06-20
 
@@ -72,7 +73,7 @@ We removed default secrets from the configuration files. If you run your own ins
   `.activity-name { white-space: normal }` so long names like
   `mamba-quality-checker-mba` never truncate. msg#6611.
 - feat(hub/agents-tab): short machine label (`MBA` / `NAS` / `spartan`
-  / `win`) instead of `Yusukes-MacBook-Air.local`, computed in
+  / `win`) instead of `example-laptop.local`, computed in
   `agent_meta.collect()`. msg#6549.
 
 ### 🐛 Bug Fixes

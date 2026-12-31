@@ -57,7 +57,7 @@ machines:
       backup_of: nas         # NAS is the bastion fallback for hub-side ops
       tier: 1
     network:
-      lan_ip: 192.168.11.22
+      lan_ip: 192.0.2.22
       preferred_route: direct      # NAS↔MBA on same LAN
       reverse_tunnel_terminus: ~
     bastion:
@@ -130,7 +130,7 @@ machines:
         - bastion_secondary
         - fleet_watch_neutral_observer   # cross-host probe (todo#282)
     network:
-      lan_ip: 192.168.11.21
+      lan_ip: 192.0.2.21
       preferred_route: direct
       reverse_tunnel_terminus: 1229       # localhost:1229 receives WSL autossh
     bastion:

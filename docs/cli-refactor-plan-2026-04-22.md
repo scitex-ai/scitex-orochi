@@ -5,7 +5,7 @@
 - Target package: `scitex-orochi` (primary); `scitex-agent-container` (sister)
 - Authored: 2026-04-22
 - Scope: this document only; NO implementation until approved
-- Reviewers: ywatanabe, lead, head-{mba,ywata-note-win,spartan,nas}
+- Reviewers: ywatanabe, lead, head-{mba,example-workstation,spartan,nas}
 
 ## 0. TL;DR
 
@@ -619,7 +619,7 @@ hard to find". Fix in the same refactor:
 3. `src/scitex_orochi/_skills/SKILL_INDEX.md` (add if missing) lists
    every skill under this package by one-line role so a fleet agent
    can grep for "cli convention" and land in the right place.
-4. head-ywata-note-win's concurrent work (msg#16558) consolidates the
+4. head-example-workstation's concurrent work (msg#16558) consolidates the
    cross-package convention skill; this PR cross-references that
    canonical location rather than duplicating it.
 

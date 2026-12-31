@@ -19,7 +19,7 @@ tags: [scitex-orochi-slurm-resource-scraper-contract]
 
 ## 1. Motivation
 
-scitex-cloud today runs SLURM on 3 fleet hosts (NAS, ywata-note-win WSL,
+scitex-cloud today runs SLURM on 3 fleet hosts (NAS, example-workstation WSL,
 Spartan) and aims to be adoptable by university HPC and pharma compute
 teams. Those teams already run SLURM with their own monitoring, alerting,
 and accounting pipelines built on stock SLURM CLI outputs (`sinfo`,
@@ -84,7 +84,7 @@ command:
   "cmd_kind": "sinfo",
   "ts": "2026-04-14T17:18:00Z",
   "exit_code": 0,
-  "stdout": "PARTITION NODES STATE NODELIST CPUS(A/I/O/T) MEMORY GRES\nnormal* 1 allocated DXP480TPLUS-994 12/0/0/12 64038 (null)\n...",
+  "stdout": "PARTITION NODES STATE NODELIST CPUS(A/I/O/T) MEMORY GRES\nnormal* 1 allocated example-storage 12/0/0/12 64038 (null)\n...",
   "stdout_parsed": {
     "_format_hint": "pipe-or-space-delimited table, first line is header",
     "_columns": ["PARTITION","NODES","STATE","NODELIST","CPUS(A/I/O/T)","MEMORY","GRES"]
@@ -136,7 +136,7 @@ raw record as a convenience, but it must never replace it.
   larger than the single-message size budget (sreport rollups typically
   need this).
 - **Authentication**: each scraper instance posts as the local host head
-  agent (`head-nas`, `head-ywata-note-win`, `head-spartan`), not as a
+  agent (`head-nas`, `head-example-workstation`, `head-spartan`), not as a
   shared identity. Sender attribution = origin cluster.
 - **Back-pressure**: if the channel is rate-limited or the hub is down,
   the scraper writes to a local ring buffer at `~/.scitex/orochi/slurm-scraper/buffer.ndjson`

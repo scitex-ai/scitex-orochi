@@ -297,7 +297,7 @@ export const TOOL_DEFS = [
         dst_host: {
           type: "string",
           description:
-            "Destination SSH hostname. One of: mba, nas, ywata-note-win, spartan.",
+            "Destination SSH hostname from the configured fleet.",
         },
         dst_path: {
           type: "string",

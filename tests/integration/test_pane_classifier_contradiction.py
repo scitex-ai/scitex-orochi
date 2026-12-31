@@ -293,7 +293,7 @@ def test_past_tense_spinner_suppresses_stale(_isolate_state, marker_line):
     """Past-tense '✻ Baked for 40s' etc. — the agent just finished a
     streaming burst and is composing its reply. Pane looks static but
     the session is alive. This was the #1 false-positive class in the
-    contradiction log on head-ywata-note-win."""
+    contradiction log on head-example-workstation."""
     agent = f"t-agent-past-{abs(hash(marker_line)) % 1000}"
     pane = f"some tool output here\n{marker_line}\n"
     _assert_never_stale(pane, agent)

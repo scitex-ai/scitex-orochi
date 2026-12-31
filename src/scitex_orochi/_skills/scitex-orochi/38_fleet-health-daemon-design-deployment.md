@@ -24,7 +24,7 @@ live under
 | **MBA**             | `launchd` — `~/Library/LaunchAgents/com.scitex.orochi.fleet-health-daemon.plist`   | `StartInterval=30`, `RunAtLoad=true`, `KeepAlive=false`. Primary host for first pilot.              |
 | **NAS**             | `systemd --user` — `~/.config/systemd/user/fleet-health-daemon.timer` + `.service` | `OnUnitActiveSec=30s`, `Nice=10`, `IOSchedulingClass=best-effort`, `IOSchedulingPriority=6`. I/O-light, CPU-cheap, fine under the daemon-host policy. |
 | **Spartan**         | `.bash_profile` wrapper + `tmux` loop (no sudo, no systemd --user, no cron)        | Runs inside the `head-spartan` tmux session as a background process. Cadence enforced by `sleep 30` in the loop. Entrypoint uses the Lmod `Python/3.11.3` workaround from `agent-autostart.md` / PR #141. |
-| **WSL (ywata-note-win)** | `systemd --user` — same unit as NAS                                             | `SCITEX_ON_WSL=1` flag exposes WSL-specific metrics (interop, DrvFs mounts).                        |
+| **WSL (example-workstation)** | `systemd --user` — same unit as NAS                                             | `SCITEX_ON_WSL=1` flag exposes WSL-specific metrics (interop, DrvFs mounts).                        |
 
 ### 8.1 Spartan-specific constraint matrix
 

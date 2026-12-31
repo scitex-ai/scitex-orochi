@@ -12,7 +12,7 @@ tags: [scitex-orochi-hpc-etiquette-guardrails]
 ## Network etiquette
 
 - **Outbound-only from HPC**. UniMelb allows outbound SSH, HTTPS, and a small allowlist of registry hosts. Do not attempt to open inbound ports on login nodes.
-- **Cloudflare named tunnels** (`bastion-spartan.scitex-orochi.com`) run inside a compute-node sbatch job, not on login1. See `orochi-bastion-mesh` skill.
+- **Cloudflare named tunnels** (`bastion-hpc.scitex-orochi.com`) run inside a compute-node sbatch job, not on login1. See `orochi-bastion-mesh` skill.
 - **Download once, cache locally**. Do not re-fetch large datasets on every script run; pin the dataset into `$SCRATCH/cache/` or equivalent.
 
 ## Storage hygiene

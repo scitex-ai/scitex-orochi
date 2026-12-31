@@ -8,9 +8,9 @@
  *      because env vars beat ``hostname()``. PR#309 flipped the
  *      priority so ``hostname()`` wins.
  *   2. ywatanabe msg#16102 — mba host displayed as the raw
- *      ``Yusukes-MacBook-Air`` on the Agents dashboard because PR#309
+ *      ``example-laptop`` on the Agents dashboard because PR#309
  *      skipped the ``hostname_aliases`` map that used to translate
- *      ``Yusukes-MacBook-Air`` → ``mba``. The follow-up fix restores
+ *      ``example-laptop`` → ``mba``. The follow-up fix restores
  *      alias application before the raw-hostname fallback.
  *
  * Final resolution order (first non-empty wins):
@@ -71,16 +71,16 @@ const SAMPLE_ALIASES_YAML = `
 apiVersion: scitex-orochi/v1
 kind: Config
 metadata:
-  machine: ywata-note-win
+  machine: example-workstation
 spec:
   hub:
-    hosts: [192.168.11.22, scitex-orochi.com]
+    hosts: [192.0.2.20, scitex-orochi.com]
     port: 8559
   hostname_aliases:
-    Yusukes-MacBook-Air: mba
-    DXP480TPLUS-994: nas
-    spartan-login1: spartan
-    # ywata-note-win: identity, no entry needed
+    example-laptop: mba
+    example-storage: nas
+    login1: spartan
+    # example-workstation: identity, no entry needed
 `;
 
 describe("loadHostnameAliases", () => {
@@ -88,9 +88,9 @@ describe("loadHostnameAliases", () => {
     writeConfig(SAMPLE_ALIASES_YAML);
     const aliases = loadHostnameAliases(tmpConfigPath);
     expect(aliases).toEqual({
-      "Yusukes-MacBook-Air": "mba",
-      "DXP480TPLUS-994": "nas",
-      "spartan-login1": "spartan",
+      "example-laptop": "mba",
+      "example-storage": "nas",
+      "login1": "spartan",
     });
   });
 
@@ -107,12 +107,12 @@ describe("loadHostnameAliases", () => {
     writeConfig(
       "spec:\n" +
         "  hostname_aliases:\n" +
-        "    Yusukes-MacBook-Air: mba   # mba host\n" +
-        "    DXP480TPLUS-994: nas\n",
+        "    example-laptop: mba   # mba host\n" +
+        "    example-storage: nas\n",
     );
     expect(loadHostnameAliases(tmpConfigPath)).toEqual({
-      "Yusukes-MacBook-Air": "mba",
-      "DXP480TPLUS-994": "nas",
+      "example-laptop": "mba",
+      "example-storage": "nas",
     });
   });
 });
@@ -122,16 +122,16 @@ describe("resolveHostLabel", () => {
     writeConfig(SAMPLE_ALIASES_YAML);
     const result = resolveHostLabel({
       configPath: tmpConfigPath,
-      rawHostname: "ywata-note-win",
+      rawHostname: "example-workstation",
     });
-    expect(result).toBe("ywata-note-win");
+    expect(result).toBe("example-workstation");
   });
 
-  test("applies alias map to translate Yusukes-MacBook-Air -> mba (msg#16102)", () => {
+  test("applies alias map to translate example-laptop -> mba (msg#16102)", () => {
     writeConfig(SAMPLE_ALIASES_YAML);
     const result = resolveHostLabel({
       configPath: tmpConfigPath,
-      rawHostname: "Yusukes-MacBook-Air",
+      rawHostname: "example-laptop",
     });
     expect(result).toBe("mba");
   });
@@ -140,7 +140,7 @@ describe("resolveHostLabel", () => {
     writeConfig(SAMPLE_ALIASES_YAML);
     const result = resolveHostLabel({
       configPath: tmpConfigPath,
-      rawHostname: "Yusukes-MacBook-Air",
+      rawHostname: "example-laptop",
       env: { SCITEX_OROCHI_HOSTNAME: "totally-wrong" } as NodeJS.ProcessEnv,
     });
     expect(result).toBe("mba");
@@ -150,10 +150,10 @@ describe("resolveHostLabel", () => {
     writeConfig(SAMPLE_ALIASES_YAML);
     const result = resolveHostLabel({
       configPath: tmpConfigPath,
-      rawHostname: "spartan-login1",
+      rawHostname: "login1",
       env: { SCITEX_OROCHI_HOSTNAME: "mba" } as NodeJS.ProcessEnv,
     });
-    // Alias applies first — spartan-login1 -> spartan. The stale mba
+    // Alias applies first — login1 -> spartan. The stale mba
     // env var does NOT leak in.
     expect(result).toBe("spartan");
   });
@@ -162,7 +162,7 @@ describe("resolveHostLabel", () => {
     writeConfig(SAMPLE_ALIASES_YAML);
     const result = resolveHostLabel({
       configPath: tmpConfigPath,
-      rawHostname: "spartan-login1.hpc.unimelb.edu.au",
+      rawHostname: "login1.hpc.example.com",
     });
     expect(result).toBe("spartan");
   });
@@ -228,9 +228,9 @@ describe("resolveHostLabel", () => {
   test("raw hostname returned verbatim when config.yaml is missing", () => {
     const result = resolveHostLabel({
       configPath: join(tmpConfigDir, "missing.yaml"),
-      rawHostname: "Yusukes-MacBook-Air",
+      rawHostname: "example-laptop",
     });
     // No alias map available → raw hostname verbatim.
-    expect(result).toBe("Yusukes-MacBook-Air");
+    expect(result).toBe("example-laptop");
   });
 });

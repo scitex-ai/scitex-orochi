@@ -237,7 +237,7 @@ class DMConsumerRoutingTest(TestCase):
         group broadcasts (the previous `agent_channels and ...` guard
         short-circuited the filter and let every group message through,
         which caused GitHub CI notifications routed to #progress to reach
-        healer-ywata-note-win even though it was only subscribed to
+        healer-example-workstation even though it was only subscribed to
         #general).
         """
         from asgiref.sync import async_to_sync

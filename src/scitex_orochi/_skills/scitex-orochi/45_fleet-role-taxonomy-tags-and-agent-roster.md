@@ -63,7 +63,7 @@ intact. See `fleet-members.md` for the live copy.
 | head-mba                   | head     | [verifier-host]                                 |
 | head-nas                   | head     | [storage-host, daemon-host, docker-host]        |
 | head-spartan               | head     | [hpc-host, slurm-resource-scraper]              |
-| head-ywata-note-win        | head     | [windows-host]                                  |
+| head-example-workstation        | head     | [windows-host]                                  |
 | mamba-skill-manager-mba    | worker   | [skill-sync, taxonomy-curator]                  |
 | mamba-todo-manager-mba     | worker   | [dispatcher, auditor]                           |
 | mamba-healer-mba           | worker   | [prober, healer]                                |

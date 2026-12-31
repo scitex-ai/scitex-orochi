@@ -42,13 +42,13 @@ class CanonicalMetadataAcceptedTest(TestCase):
             "agent-x",
             workspace_id=1,
             info={
-                "machine": "ywata-note-win",
-                "hostname": "ywata-note-win",
+                "machine": "example-workstation",
+                "hostname": "example-workstation",
             },
         )
         a = get_agent("agent-x")
-        self.assertEqual(a["machine"], "ywata-note-win")
-        self.assertEqual(a["hostname"], "ywata-note-win")
+        self.assertEqual(a["machine"], "example-workstation")
+        self.assertEqual(a["hostname"], "example-workstation")
 
     def test_all_257_fields_round_trip(self):
         info = {
@@ -59,7 +59,7 @@ class CanonicalMetadataAcceptedTest(TestCase):
             "start_ts_unix": 1734400000.0,
             "is_proxy": False,
             "priority_rank": 0,
-            "priority_list": ["spartan", "ywata-note-win", "mba", "nas"],
+            "priority_list": ["spartan", "example-workstation", "mba", "nas"],
             "launch_method": "sac",
             "heartbeat_seq": 1,
         }
@@ -84,7 +84,7 @@ class CanonicalMetadataAcceptedTest(TestCase):
                 "start_ts_unix": 1234.5,
                 "is_proxy": False,
                 "priority_rank": 0,
-                "priority_list": ["spartan", "ywata-note-win"],
+                "priority_list": ["spartan", "example-workstation"],
                 "launch_method": "sac",
                 "heartbeat_seq": 5,
                 "uname": "Linux spartan 5.15.0",
@@ -102,7 +102,7 @@ class CanonicalMetadataAcceptedTest(TestCase):
         self.assertEqual(a["start_ts_unix"], 1234.5)
         self.assertFalse(a["is_proxy"])
         self.assertEqual(a["priority_rank"], 0)
-        self.assertEqual(a["priority_list"], ["spartan", "ywata-note-win"])
+        self.assertEqual(a["priority_list"], ["spartan", "example-workstation"])
         self.assertEqual(a["launch_method"], "sac")
         self.assertEqual(a["heartbeat_seq"], 5)
         self.assertEqual(a["uname"], "Linux spartan 5.15.0")
@@ -114,7 +114,7 @@ class CanonicalMetadataAcceptedTest(TestCase):
         register_agent(
             "legacy-agent",
             workspace_id=1,
-            info={"machine": "ywata-note-win"},
+            info={"machine": "example-workstation"},
         )
         a = get_agent("legacy-agent")
         self.assertEqual(a["hostname"], "")

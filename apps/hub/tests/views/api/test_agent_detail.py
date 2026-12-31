@@ -230,9 +230,9 @@ class AgentDetailApiTest(TestCase):
         """todo#55: detail endpoint must forward the canonical FQDN
         pushed by the heartbeat (PR #215/#216). Empty string when the
         client never pushed one."""
-        self._register(orochi_hostname_canonical="Yusukes-MacBook-Air.local")
+        self._register(orochi_hostname_canonical="example-laptop.local")
         data = self._get().json()
-        self.assertEqual(data["orochi_hostname_canonical"], "Yusukes-MacBook-Air.local")
+        self.assertEqual(data["orochi_hostname_canonical"], "example-laptop.local")
         # Default path: field present but empty when client didn't push.
         from apps.hub.registry import _agents as _reg_agents
 

@@ -86,7 +86,7 @@ belongs here for reference):
    check against this skill and `fleet-role-taxonomy.md`).
 6. **Hub-side allowlist update** for the `#proj-<topic>`
    channel so the new agent can post. Dispatched to
-   head-ywata-note-win (hub lane) at launch time.
+   head-example-workstation (hub lane) at launch time.
 7. **Launch via `scitex-agent-container start <agent>`** from
    the owning host. First boot runs the bootstrap hook that
    imports the transfer-dir memory.

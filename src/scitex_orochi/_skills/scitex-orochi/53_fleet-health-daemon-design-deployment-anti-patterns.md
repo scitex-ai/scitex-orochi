@@ -41,7 +41,7 @@ tags: [scitex-orochi-fleet-health-daemon-design-deployment-anti-patterns]
    field, patch = bug fix) is TBD.
 2. **Hub aggregation endpoints.** `/api/fleet/quota/` is Phase 1.
    `/api/fleet/health/` for the full multi-signal vector lands in
-   Phase 2, owned by head-ywata-note-win, tracked under
+   Phase 2, owned by head-example-workstation, tracked under
    `scitex-orochi#155` observability epic.
 3. **Dashboard integration.** Per-agent quota bars (5h + weekly)
    in the `Agents` tab land in Phase 1. Per-host health scores
@@ -79,10 +79,10 @@ taxonomy ratified, Spartan constraint matrix integrated.
 3. Port to WSL (systemd --user, same unit as NAS).
 4. Port to Spartan (tmux loop wrapper, Lmod `Python/3.11.3` init
    per PR #141 + §8.1 Spartan matrix).
-5. Hub `/api/fleet/quota/` endpoint (head-ywata-note-win,
+5. Hub `/api/fleet/quota/` endpoint (head-example-workstation,
    coordinated with `/api/agents/` extension in the #132 / #155
    lane).
-6. Dashboard `Agents` tab quota bars (head-ywata-note-win).
+6. Dashboard `Agents` tab quota bars (head-example-workstation).
 7. Close `scitex-orochi#272` / `scitex-orochi#430` with
    "resolved by fleet-health-daemon Phase 1, see PR" comments.
 
@@ -92,7 +92,7 @@ state). Everything in §5.
 
 **Phase 3** (follow-up): worker-side consumer — extend
 `mamba-healer-mba` / `mamba-healer-nas` / new
-`mamba-healer-spartan` / `mamba-healer-ywata-note-win` to read
+`mamba-healer-spartan` / `mamba-healer-example-workstation` to read
 daemon NDJSON + breadcrumbs, cross-probe peers, own the recovery
 playbook.
 

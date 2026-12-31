@@ -49,11 +49,11 @@ def _clear_env(monkeypatch):
 def test_returns_live_hostname_when_env_unset(monkeypatch):
     """With no env overrides, the resolver returns whatever
     ``socket.gethostname()`` says (trimmed to the short form)."""
-    monkeypatch.setattr(socket, "gethostname", lambda: "spartan-login1")
+    monkeypatch.setattr(socket, "gethostname", lambda: "login1")
     # Force the config.yaml lookup to miss so we exercise the raw-host
     # fallback path directly.
     monkeypatch.setattr(_machine, "Path", _NoConfigPath)
-    assert resolve_machine_label() == "spartan-login1"
+    assert resolve_machine_label() == "login1"
 
 
 def test_env_var_ignored_when_hostname_populated(monkeypatch):
@@ -62,10 +62,10 @@ def test_env_var_ignored_when_hostname_populated(monkeypatch):
     tmux / systemd env that originally ran on mba — must NOT override
     the live hostname when the kernel knows who it is."""
     monkeypatch.setenv("SCITEX_OROCHI_HOSTNAME", "mba")
-    monkeypatch.setattr(socket, "gethostname", lambda: "spartan-login1")
+    monkeypatch.setattr(socket, "gethostname", lambda: "login1")
     monkeypatch.setattr(_machine, "Path", _NoConfigPath)
     # Despite the misleading env, the resolver trusts the kernel.
-    assert resolve_machine_label() == "spartan-login1"
+    assert resolve_machine_label() == "login1"
 
 
 def test_env_var_used_when_hostname_empty(monkeypatch):
@@ -79,14 +79,14 @@ def test_env_var_used_when_hostname_empty(monkeypatch):
 
 
 def test_short_name_stripped_from_fqdn(monkeypatch):
-    """A FQDN like ``spartan-login1.hpc.unimelb.edu.au`` is reduced
-    to the short name ``spartan-login1`` — the canonical fleet label
+    """A FQDN like ``login1.hpc.example.com`` is reduced
+    to the short name ``login1`` — the canonical fleet label
     is always the first dot-separated segment."""
     monkeypatch.setattr(
-        socket, "gethostname", lambda: "spartan-login1.hpc.unimelb.edu.au"
+        socket, "gethostname", lambda: "login1.hpc.example.com"
     )
     monkeypatch.setattr(_machine, "Path", _NoConfigPath)
-    assert resolve_machine_label() == "spartan-login1"
+    assert resolve_machine_label() == "login1"
 
 
 class _NoConfigPath:

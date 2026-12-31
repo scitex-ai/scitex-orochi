@@ -99,13 +99,13 @@ class SnapshotEndpointTests(TestCase):
             workspace=self.ws,
             agent_name="lead",
             payload={"memory": "alpha"},
-            owner_host="ywata-note-win",
+            owner_host="example-workstation",
         )
         resp = self.client.get(self._url("lead", "/latest") + f"?token={self.token}")
         self.assertEqual(resp.status_code, 200)
         data = resp.json()
         self.assertEqual(data["agent_name"], "lead")
-        self.assertEqual(data["owner_host"], "ywata-note-win")
+        self.assertEqual(data["owner_host"], "example-workstation")
         self.assertEqual(data["payload"]["memory"], "alpha")
 
     def test_get_missing_returns_404(self) -> None:
@@ -183,7 +183,7 @@ class OwnerEndpointTests(TestCase):
             workspace_id=self.ws.id,
             info={
                 "machine": "spartan",
-                "priority_list": ["spartan", "ywata-note-win", "mba"],
+                "priority_list": ["spartan", "example-workstation", "mba"],
                 "liveness": "online",
             },
         )
@@ -192,12 +192,12 @@ class OwnerEndpointTests(TestCase):
         data = resp.json()
         self.assertEqual(data["current_host"], "spartan")
         self.assertEqual(
-            data["priority_list"], ["spartan", "ywata-note-win", "mba"]
+            data["priority_list"], ["spartan", "example-workstation", "mba"]
         )
         # Only spartan is online; the rest stay False until they
         # register their own heartbeat.
         self.assertTrue(data["healthy"]["spartan"])
-        self.assertFalse(data["healthy"]["ywata-note-win"])
+        self.assertFalse(data["healthy"]["example-workstation"])
         self.assertFalse(data["healthy"]["mba"])
 
     def test_owner_unauthenticated_is_401(self) -> None:

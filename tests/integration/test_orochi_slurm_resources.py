@@ -71,7 +71,7 @@ def test_collect_orochi_slurm_metrics_no_sinfo():
 
 def test_collect_orochi_slurm_metrics_single_node_cluster():
     """NAS-shape: one node, 12/12 CPUs, 6 running visitor jobs."""
-    sinfo_out = "DXP480TPLUS-994|12/0/0/12|826|64038|(null)\n"
+    sinfo_out = "example-storage|12/0/0/12|826|64038|(null)\n"
     squeue_out = (
         "RUNNING|2|N/A\n"
         "RUNNING|2|N/A\n"

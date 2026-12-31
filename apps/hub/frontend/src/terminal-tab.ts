@@ -26,12 +26,8 @@ export var _termState = {
   loadingPromise: null,
 };
 
-export var TERMINAL_HOSTS = [
+export var TERMINAL_HOSTS = window.__orochiTerminalHosts || [
   { id: "local", label: "local (hub container)" },
-  { id: "mba", label: "mba" },
-  { id: "nas", label: "nas" },
-  { id: "ywata-note-win", label: "ywata-note-win" },
-  { id: "spartan", label: "spartan (HPC)" },
 ];
 
 export function _termLoadAssets() {
@@ -71,20 +67,17 @@ export function _termLoadAssets() {
 export function _termRenderPicker() {
   var picker = document.getElementById("terminal-host-picker");
   if (!picker) return;
-  picker.innerHTML = TERMINAL_HOSTS.map(function (h) {
-    return (
-      '<button type="button" class="terminal-host-btn" data-host="' +
-      h.id +
-      '">' +
-      h.label +
-      "</button>"
-    );
-  }).join("");
-  picker.querySelectorAll(".terminal-host-btn").forEach(function (btn) {
+  picker.replaceChildren(...TERMINAL_HOSTS.map(function (host) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "terminal-host-btn";
+    btn.dataset.host = host.id;
+    btn.textContent = host.label;
     btn.addEventListener("click", function () {
-      openTerminalForHost(btn.getAttribute("data-host"));
+      openTerminalForHost(host.id);
     });
-  });
+    return btn;
+  }));
 }
 
 export function _termStatus(msg, cls) {

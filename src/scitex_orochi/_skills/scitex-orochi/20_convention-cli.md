@@ -10,7 +10,7 @@ tags: [scitex-orochi-convention-cli]
 These conventions apply to all CLI tools built within the SciTeX ecosystem
 and Orochi fleet. The upstream definition of the shared verb/noun
 vocabulary lives in `scitex-dev` (`scitex/general/interface-cli.md`) and is
-being consolidated cross-package in the `head-ywata-note-win` fleet-wide
+being consolidated cross-package in the `head-example-workstation` fleet-wide
 convention skill (msg#16558, in flight). This file is the **scitex-orochi
 canonical source of truth** — anything in a downstream skill that
 contradicts this file loses.

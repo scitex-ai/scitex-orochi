@@ -83,6 +83,9 @@
       if (cfg.hostname_aliases && typeof cfg.hostname_aliases === "object") {
         window.__orochiHostnameAliases = cfg.hostname_aliases;
       }
+      if (Array.isArray(cfg.terminal_hosts)) {
+        window.__orochiTerminalHosts = cfg.terminal_hosts;
+      }
       /* Server metadata panel */
       if (cfg.server) {
         window.__orochiServer = cfg.server;

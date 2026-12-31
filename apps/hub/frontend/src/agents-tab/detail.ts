@@ -47,7 +47,7 @@ export function _renderAgentDetail(a) {
    * the short label. Drops redundant suffixes like ".local" /
    * ".localdomain" / ".lan" / ".home.arpa" that macOS and WSL attach to
    * their mDNS names — those contribute nothing (ywatanabe msg 2026-04-18
-   * "2" flagged the duplication for the 7 ywata-note-win agents whose
+   * "2" flagged the duplication for the 7 example-workstation agents whose
    * FQDN was just the short label + ".localdomain"). */
   var machineCanonical =
     d.orochi_hostname_canonical || a.orochi_hostname_canonical || "";

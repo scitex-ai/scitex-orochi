@@ -32,7 +32,7 @@ _YN_MARKERS = ("y/n", "[y/N]", "[Y/n]")
 #
 # Previously this was one opaque tuple of literal substrings. The
 # contradiction-log evidence from `~/.local/state/scitex/fleet-pane-
-# contradictions.log` (81 KB on head-mba, 480 KB on head-ywata-note-win)
+# contradictions.log` (81 KB on head-mba, 480 KB on head-example-workstation)
 # showed several false-positive stale classifications where the pane
 # tail was byte-identical across cycles *but the agent was alive and
 # deliberating*. The fix is to split the marker set into documented

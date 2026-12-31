@@ -160,7 +160,7 @@ class IdentityHelperTests(TestCase):
             self.ws.id, "lead", u_lead, "spartan", 1, "a", True
         )
         record_session_open(
-            self.ws.id, "mgr-auth", u_mgr, "ywata-note-win", 2, "b", True
+            self.ws.id, "mgr-auth", u_mgr, "example-workstation", 2, "b", True
         )
         # Both agents independently report active enforcement.
         self.assertTrue(

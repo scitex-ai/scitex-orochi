@@ -71,7 +71,7 @@ has died (systemd unit stopped, launchd plist unloaded) and the
 ### 4-quadrant status matrix
 
 Head-mba msg#11909 specified the color mapping; this design
-encodes it so the dashboard (head-ywata-note-win lane) renders
+encodes it so the dashboard (head-example-workstation lane) renders
 it uniformly:
 
 | Probe fresh | Pane responsive | Status           | Color  | Interpretation                             |

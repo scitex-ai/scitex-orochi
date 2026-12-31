@@ -25,7 +25,7 @@ Private `SKILL.md` sets `user-invocable: false`.
 
 A skill is **private** if it names:
 
-- Specific hosts (`mba`, `spartan`, `ywata-note-win`, `nas`)
+- Specific hosts (`mba`, `spartan`, `example-workstation`, `nas`)
 - Specific container names (`orochi-server-stable`)
 - Specific credentials (Cloudflare API keys, SSH keys)
 - Specific zone IDs or tunnel IDs
@@ -60,7 +60,7 @@ fleet-internal nouns **before** adding a public skill entry.
 
 ```bash
 cd ~/proj/scitex-orochi
-grep -rEn 'mba|spartan|ywata-note-win|orochi-server-stable|zones/[a-f0-9]{32}|CLOUDFLARE_API_KEY' \
+grep -rEn 'mba|spartan|example-workstation|orochi-server-stable|zones/[a-f0-9]{32}|CLOUDFLARE_API_KEY' \
   src/scitex_orochi/_skills/
 # Expected: no matches. Any hit is either rewritable or should move
 # to scitex-orochi-private.
