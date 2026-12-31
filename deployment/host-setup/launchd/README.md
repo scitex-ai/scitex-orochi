@@ -15,7 +15,7 @@ scitex-orochi#271. Runs the fleet host-liveness probe every 5 minutes
 to detect tmux-server death and missing expected agents across the
 fleet, then auto-revives via healer delegation or direct SSH.
 
-Authored after the 2026-04-20 incident where both `ywata-note-win`
+Authored after the 2026-04-20 incident where both `example-workstation`
 and `spartan` lost their tmux servers and nobody noticed for hours.
 The memory / discipline layer did not save us; this is an
 implementation lever that actually runs every ~5 min.

@@ -11,12 +11,12 @@ tags: [scitex-orochi-fleet-health-daemon-design-recovery-permission-extra-contex
 ### Motivating incident (2026-04-15 02:44 UTC)
 
 `head-nas` was reported as a silent agent in the 02:44 MBA sweep.
-Investigation (head-ywata-note-win msg#11854, head-mba msg#11855)
+Investigation (head-example-workstation msg#11854, head-mba msg#11855)
 found that head-nas was in a **compound failure state**:
 
 1. **False-negative on the dashboard** — the NAS side of
    `agent_meta.py` had not been pulled to the latest version with
-   the statusline parsing fix (head-ywata-note-win 576ba08f), so
+   the statusline parsing fix (head-example-workstation 576ba08f), so
    the `Agents` tab displayed stale / missing metadata for head-nas
    regardless of actual liveness.
 2. **True-stuck underneath** — the live tmux pane on NAS was

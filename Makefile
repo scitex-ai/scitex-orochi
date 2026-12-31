@@ -586,7 +586,7 @@ dev-logs:  ; $(MAKE) ENV=dev logs
 # ============================================
 check-host:
 	@HOST=$$(hostname); \
-		if [ "$$HOST" = "ywata-note-win" ]; then \
+		if grep -qi microsoft /proc/sys/kernel/osrelease 2>/dev/null; then \
 			echo -e "$(GREEN)host: $$HOST (WSL workstation)$(NC)"; \
 		elif [ "$$HOST" = "mba" ] || [ "$$HOST" = "mba.local" ]; then \
 			echo -e "$(GREEN)host: $$HOST (production)$(NC)"; \

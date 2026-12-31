@@ -79,7 +79,7 @@ exist today and just need to be **tagged** under the new taxonomy:
   load-bearing.
 - `autossh-tunnel-1230.service` — NAS → MBA bastion reverse SSH
   (port 1230 on MBA exposes NAS:22), load-bearing.
-- `cloudflared-bastion-nas.service` — cloudflared bastion tunnel,
+- `cloudflared-bastion-storage.service` — cloudflared bastion tunnel,
   currently flapping ("no recent network activity" ERR) — a
   reminder that NAS infrastructure is not a given.
 
@@ -108,7 +108,7 @@ lead and (when routed) to ywatanabe. Heads do not speak for other
 hosts.
 
 Current holders: `head-mba`, `head-nas`, `head-spartan`,
-`head-ywata-note-win`.
+`head-example-workstation`.
 
 #### `worker` — cardinality many
 
@@ -131,7 +131,7 @@ externalized into a separate daemon-layer process
 
 Agent internal IDs keep the suffix-based form for filesystem
 directory separation — `head-mba`, `head-nas`, `head-spartan`,
-`head-ywata-note-win`, `mamba-skill-manager-mba` etc. — because
+`head-example-workstation`, `mamba-skill-manager-mba` etc. — because
 `~/.scitex/orochi/workspaces/<id>/` needs a unique-per-agent path.
 
 The **display form** (in dashboards, #heads posts, #ywatanabe

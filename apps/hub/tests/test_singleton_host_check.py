@@ -51,12 +51,12 @@ class CollectSpecsTest(unittest.TestCase):
     def test_multi_host_spec_collected(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)
-            _write_spec(p, "proj-neurovista", ["spartan", "ywata-note-win", "nas"])
+            _write_spec(p, "proj-neurovista", ["spartan", "example-workstation", "nas"])
             specs = _shc._collect_specs(p)
         self.assertEqual(len(specs), 1)
         self.assertEqual(specs[0]["name"], "proj-neurovista")
         self.assertEqual(
-            specs[0]["host_priority"], ["spartan", "ywata-note-win", "nas"]
+            specs[0]["host_priority"], ["spartan", "example-workstation", "nas"]
         )
 
     def test_single_host_spec_skipped(self):
@@ -182,8 +182,8 @@ class CheckPlacementsTest(unittest.TestCase):
     def test_fqdn_stripping(self):
         specs = [self._spec("proj-a", ["spartan", "nas"])]
         # machine might be reported as "spartan.local" or "user@spartan"
-        machine_map = {"proj-a": "user@nas.local"}
-        online = {"spartan", "nas.local"}
+        machine_map = {"proj-a": "user@example-storage.local"}
+        online = {"spartan", "example-storage.local"}
         warnings = _shc.check_placements(specs, machine_map, online)
         self.assertEqual(len(warnings), 1)
 
@@ -201,7 +201,7 @@ class FormatReportTest(unittest.TestCase):
                 "current_rank": 3,
                 "preferred_host": "spartan",
                 "preferred_rank": 1,
-                "priority_list": ["spartan", "ywata-note-win", "nas"],
+                "priority_list": ["spartan", "example-workstation", "nas"],
             }
         ]
         report = _shc._format_report(warnings)
@@ -223,7 +223,7 @@ def _sample_warning() -> dict:
         "current_rank": 3,
         "preferred_host": "spartan",
         "preferred_rank": 1,
-        "priority_list": ["spartan", "ywata-note-win", "nas"],
+        "priority_list": ["spartan", "example-workstation", "nas"],
     }
 
 
@@ -291,7 +291,7 @@ class FormatDmForHealerTest(unittest.TestCase):
 
     def test_priority_list_rendered_arrow_separated(self):
         text = _shc._format_dm_for_healer(_sample_warning())
-        self.assertIn("spartan > ywata-note-win > nas", text)
+        self.assertIn("spartan > example-workstation > nas", text)
 
 
 @unittest.skipIf(_shc is None, "singleton-host-check.py not found")

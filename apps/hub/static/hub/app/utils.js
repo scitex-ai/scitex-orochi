@@ -120,10 +120,10 @@ function escapeHtml(s) {
  *
  *  - "head@mba@Host"             → "head@mba"     (strip extra @host)
  *  - "head-mba@mba"              → "head@mba"     (role-host@host)
- *  - "healer-ywata-note-win@ywata-note-win"
- *                                → "healer@ywata-note-win"
+ *  - "healer-example-workstation@example-workstation"
+ *                                → "healer@example-workstation"
  *  - "mamba-todo-manager-mba@mba"→ "mamba-todo-manager@mba"
- *  - "expert-scitex@ywata-note-win" → unchanged (no duplicated host)
+ *  - "expert-scitex@example-workstation" → unchanged (no duplicated host)
  *
  * Rationale: agent IDs are registered as "<role>-<host>" because the
  * agent-container config generates them that way (head.yaml on mba ⇒
@@ -154,7 +154,7 @@ function cleanAgentName(name) {
  * Return the agent name with host suffix. If the registered name already
  * contains @host (e.g. "head@mba"), return as-is. Otherwise append
  * "@<machine>" from the agent record so the sidebar always shows an
- * identity tied to a host (mamba shows as "mamba@ywata-note-win" even if
+ * identity tied to a host (mamba shows as "mamba@example-workstation" even if
  * the agent config still registered plain "mamba").
  */
 function hostedAgentName(a) {

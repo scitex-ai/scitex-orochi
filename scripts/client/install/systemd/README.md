@@ -19,7 +19,7 @@ bootstrap-host.sh renders these into the deployed unit files:
 |---|---|---|
 | `@SAC@` | Absolute path to the `sac` CLI | `/home/<user>/.venv-3.11/bin/sac` |
 | `@AGENT_META@` | Absolute path to `collect_agent_metadata.py` | `/home/<user>/.scitex/orochi/shared/scripts/collect_agent_metadata.py` |
-| `@CANONICAL_HOST@` | Fleet label from `resolve-hostname` | `mba` / `nas` / `spartan` / `ywata-note-win` |
+| `@CANONICAL_HOST@` | Fleet label from `resolve-hostname` | `mba` / `nas` / `spartan` / `example-workstation` |
 
 ## Environment file
 

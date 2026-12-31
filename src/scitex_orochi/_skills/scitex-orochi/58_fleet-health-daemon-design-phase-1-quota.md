@@ -149,7 +149,7 @@ trend-based alerts.
 
 ### 4.5 Hub-side aggregation
 
-A new endpoint `GET /api/fleet/quota/` (head-ywata-note-win lane,
+A new endpoint `GET /api/fleet/quota/` (head-example-workstation lane,
 matches the existing `/api/agents/` extension pattern that was
 adding `context_pct` in PR #132) aggregates the per-host NDJSON
 tails into one JSON response:
@@ -167,7 +167,7 @@ tails into one JSON response:
     },
     "nas":   {...},
     "spartan": {...},
-    "ywata-note-win": {...}
+    "example-workstation": {...}
   }
 }
 ```

@@ -145,7 +145,7 @@ def api_resources(request):
     #    those hosts disappear from the Machines tab and the operator
     #    can't tell "not configured" from "configured-but-offline".
     # 2. **Fill in missing host fields** for live machines whose agents
-    #    only push partial metrics. Today's live state on ywata-note-win
+    #    only push partial metrics. Today's live state on example-workstation
     #    is a producer that emits `metrics={cluster_*: 0}` only — no
     #    cpu_count / mem_total_mb / disk_total_mb. Without this fill-in
     #    the live card shows `0 cores / 0 GB` even though the YAML

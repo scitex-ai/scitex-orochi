@@ -5,7 +5,7 @@ agent's health, and dispatches recovery actions for stuck/dead agents.
 
 Designed to be run as a long-lived process on a machine with SSH access
 to all the other agent hosts (typically the deployer machine —
-ywata-note-win or, in the future, a dedicated bastion).
+example-workstation or, in the future, a dedicated bastion).
 
 Recovery action ladder (in order of escalation):
 

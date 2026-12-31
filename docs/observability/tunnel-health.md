@@ -13,8 +13,8 @@ network health.
 
 The map renders three layers:
 
-1. **Machine nodes (inner ring)**: mba, nas, ywata-note-win, spartan
-2. **Cloudflare bastion nodes (outer ring)**: bastion-mba, bastion-nas, bastion-win
+1. **Machine nodes (inner ring)**: mba, nas, example-workstation, spartan
+2. **Cloudflare bastion nodes (outer ring)**: bastion-laptop, bastion-storage, bastion-win
 3. **Edges**: SSH/bastion/LAN paths between machines
 
 ### Node colors
@@ -51,11 +51,11 @@ Response (since commit 504a76c, `source: "live"`):
   "machine_liveness": {
     "mba": "online",
     "nas": "idle",
-    "ywata-note-win": "offline"
+    "example-workstation": "offline"
   },
   "nodes": [
     {"id": "mba", "type": "machine", "status": "ok", "liveness": "online"},
-    {"id": "bastion-mba", "type": "bastion", "status": "ok", "host": "mba"},
+    {"id": "bastion-laptop", "type": "bastion", "status": "ok", "host": "mba"},
     ...
   ],
   "edges": [

@@ -126,7 +126,7 @@ def _build_payload(meta: dict, tok: str, sac_status: dict | None = None) -> dict
         # these two keys the hub's /api/resources rollup has no data
         # to populate the Machines tab card for agents pushed via this
         # legacy daemon path (symptom: mba / nas / spartan show zero /
-        # blink while ywata-note-win — which pushes via the sidecar
+        # blink while example-workstation — which pushes via the sidecar
         # heartbeat in ts/mcp_channel/heartbeat.ts that spreads the
         # full collect() output — renders correctly).
         #

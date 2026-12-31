@@ -20,7 +20,7 @@ fields.
 
 ```
 ts                       ISO-8601 UTC, second precision
-host                     short hostname (mba / nas / spartan / ywata-note-win)
+host                     short hostname (mba / nas / spartan / example-workstation)
 probe_version            semver of fleet-health-daemon itself
 load_1  load_5  load_15  /proc/loadavg columns 1-3
 ncpu                     int, nproc output
@@ -100,7 +100,7 @@ existing `mamba-healer-{mba,nas}` workers extend their contract:
    Workers own keystroke injection, process kill, systemd
    restart, `/compact` trigger. See §8 Phase 4 playbook.
 4. **New healer hosts**: `mamba-healer-spartan` and
-   `mamba-healer-ywata-note-win` are added to the fleet in this
+   `mamba-healer-example-workstation` are added to the fleet in this
    phase so all four hosts have a local healer. Spartan variant
    obeys the constraint matrix in §9 (no sudo, Lmod init, tmux
    loop, no docker signal).

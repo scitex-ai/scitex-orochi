@@ -17,7 +17,7 @@ services:
       - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:?DJANGO_SECRET_KEY}
       - DJANGO_DEBUG=false
       - SCITEX_OROCHI_VERSION=${SCITEX_OROCHI_VERSION:-}
-      - DJANGO_ALLOWED_HOSTS=.scitex-orochi.com,localhost,127.0.0.1,192.168.11.22,192.168.11.28,192.168.0.102
+      - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-.scitex-orochi.com,localhost,127.0.0.1}
       - SCITEX_OROCHI_MEDIA_ROOT=/data/media
       - DJANGO_CSRF_TRUSTED_ORIGINS=https://*.scitex-orochi.com,https://scitex-orochi.com
       - SCITEX_OROCHI_BASE_DOMAIN=scitex-orochi.com

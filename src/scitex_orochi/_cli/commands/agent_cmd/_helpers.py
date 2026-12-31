@@ -87,9 +87,9 @@ def _derive_host(name: str) -> str:
     head-mba       -> mba
     head-nas       -> nas
     head-spartan   -> spartan
-    head-ywata-note-win -> localhost
-    master-ywata-note-win -> localhost
-    telegrammer-ywata-note-win -> localhost
+    head-example-workstation -> localhost
+    master-example-workstation -> localhost
+    telegrammer-example-workstation -> localhost
     mamba-mba      -> mba
     caduceus-mba   -> mba
     """
@@ -104,7 +104,7 @@ def _derive_host(name: str) -> str:
 
     # Check if this machine name matches the local hostname
     local_hostname = platform.node()
-    # ywata-note-win running on ywata-note-win -> localhost
+    # example-workstation running on example-workstation -> localhost
     if machine == local_hostname or machine in local_hostname:
         return "localhost"
 

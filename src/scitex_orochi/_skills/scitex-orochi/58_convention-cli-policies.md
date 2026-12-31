@@ -152,5 +152,5 @@ issue tracker.
   hard-rename / soft-notice helpers.
 - `src/scitex_orochi/_skills/SKILL_INDEX.md` — one-line role per skill
   (so agents can grep for "cli convention" and land here).
-- head-ywata-note-win's msg#16558 fleet-wide convention skill — when it
+- head-example-workstation's msg#16558 fleet-wide convention skill — when it
   lands, this file cross-references it rather than duplicating text.

@@ -19,7 +19,7 @@ truth**, not the fleet paraphrase.
 <https://dashboard.hpc.unimelb.edu.au/policies/>
 
 Captured 2026-04-15 via ywatanabe msg#12411 (relayed to the
-fleet in msg#12418 by head-ywata-note-win with explicit
+fleet in msg#12418 by head-example-workstation with explicit
 directive to fold into this skill) and msg#12414 link drop.
 Re-fetch the canonical page whenever there is a policy
 question — upstream is allowed to change without notifying

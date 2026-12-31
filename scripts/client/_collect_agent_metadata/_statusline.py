@@ -2,7 +2,7 @@
 
 Statusline format (claude-hud):
   [Opus 4.6 (1M context) | Max] ████░░░░░░ 39% | ███████░░░ 73% (1h 8m / 5h)
-  █████░░░░░ 54% (5d 15h / 7d) | wyusuuke@gmail.com
+  █████░░░░░ 54% (5d 15h / 7d) | you@example.com
 
 Reference: https://github.com/jarrodwatts/claude-hud
 Upstream claude-hud reads its numbers from Claude Code's native

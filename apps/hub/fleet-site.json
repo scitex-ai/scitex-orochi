@@ -1,0 +1,14 @@
+{
+  "workstation": "ywata-note-win",
+  "terminal_user": "ywatanabe",
+  "hostname_aliases": {
+    "Yusukes-MacBook-Air": "mba",
+    "Yusukes-MacBook-Air.local": "mba",
+    "DXP480TPLUS-994": "nas",
+    "nas.local": "nas",
+    "spartan-login1": "spartan",
+    "spartan-login1.hpc.unimelb.edu.au": "spartan"
+  },
+  "laptop_bastion": "bastion-mba",
+  "storage_bastion": "bastion-nas"
+}

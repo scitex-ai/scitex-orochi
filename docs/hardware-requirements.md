@@ -32,7 +32,7 @@ Each agent host runs one or more Claude Code agents inside `screen` or `tmux` se
 |------|------|-----|------|
 | MBA (scitex-orochi.com) | MacBook Air M2 | 16 GB | Hub + head agent + mamba agents |
 | NAS (scitex.ai) | Synology DS923+ | 32 GB | Storage + head agent |
-| ywata-note-win | Windows 11 / WSL2 | 32 GB | Head agent + research compute |
+| example-workstation | Windows 11 / WSL2 | 32 GB | Head agent + research compute |
 | spartan | HPC cluster (SLURM) | Varies (GPU nodes: 80 GB) | NeuroVista compute, GPU workloads |
 
 ## Cloudflare Tunnel (Bastion)

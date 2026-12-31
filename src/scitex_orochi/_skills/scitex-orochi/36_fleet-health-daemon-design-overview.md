@@ -141,7 +141,7 @@ adds:
 ║    mamba-healer-mba     (existing)                            ║
 ║    mamba-healer-nas     (existing)                            ║
 ║    mamba-healer-spartan          (planned, redundancy mesh)   ║
-║    mamba-healer-ywata-note-win   (planned, redundancy mesh)   ║
+║    mamba-healer-example-workstation   (planned, redundancy mesh)   ║
 ║                                                               ║
 ║    role=worker  function=[prober, healer]                     ║
 ║                                                               ║

@@ -17,6 +17,7 @@ the fan-out path, not the gh-backed pick.
 
 from __future__ import annotations
 
+import os
 import time
 from unittest import mock
 
@@ -36,6 +37,7 @@ from apps.hub.auto_dispatch import (
     _update_streak_locked,
     check_agent_auto_dispatch,
 )
+from apps.hub.fleet_site import WORKSTATION
 from apps.hub.models import Channel, Message, Workspace
 from apps.hub.registry import _agents, _lock, register_agent, update_heartbeat
 
@@ -92,7 +94,9 @@ class StreakPrimitivesTest(TestCase):
 class HeadHostExtractTest(TestCase):
     def test_head_host(self):
         self.assertEqual(_head_host_from_name("head-mba"), "mba")
-        self.assertEqual(_head_host_from_name("head-ywata-note-win"), "ywata-note-win")
+        self.assertEqual(
+            _head_host_from_name("head-example-workstation"), "example-workstation"
+        )
 
     def test_non_head_returns_none(self):
         self.assertIsNone(_head_host_from_name("worker-foo"))
@@ -108,7 +112,7 @@ class LaneMappingTest(TestCase):
         self.assertEqual(LANE_FOR_HOST["mba"], "infrastructure")
         self.assertEqual(LANE_FOR_HOST["nas"], "hub-admin")
         self.assertEqual(LANE_FOR_HOST["spartan"], "specialized-domain")
-        self.assertEqual(LANE_FOR_HOST["ywata-note-win"], "specialized-wsl-access")
+        self.assertEqual(LANE_FOR_HOST[WORKSTATION], "specialized-wsl-access")
 
 
 class EnvConfigTest(TestCase):
@@ -169,6 +173,7 @@ class ComposeTextTest(TestCase):
         )
         self.assertIn("1min", out)
 
+    @mock.patch.dict(os.environ, {"SCITEX_TODO_REPO": "example-org/example-todo"})
     def test_text_includes_per_host_gh_command(self):
         """msg#17078 lane A — DM must carry a concrete shell command.
 
@@ -176,7 +181,7 @@ class ComposeTextTest(TestCase):
         the message body and can paste it directly. Host is derived
         from the recipient's agent name (``head-<host>`` suffix).
         """
-        for host in ("mba", "nas", "spartan", "ywata-note-win"):
+        for host in ("mba", "nas", "spartan", "example-workstation"):
             out = _compose_dispatch_text(
                 streak=2,
                 pick=None,
@@ -184,7 +189,7 @@ class ComposeTextTest(TestCase):
                 agent_name=f"head-{host}",
             )
             self.assertIn(
-                f"gh issue list --repo ywatanabe1989/scitex-orochi "
+                "gh issue list --repo example-org/example-todo "
                 f"--label ready-for-head-{host}",
                 out,
                 msg=f"Missing tailored gh command for host={host}",

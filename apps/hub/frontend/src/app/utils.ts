@@ -123,10 +123,10 @@ export function escapeHtml(s) {
  *
  *  - "head@mba@Host"             → "head@mba"     (strip extra @host)
  *  - "head-mba@mba"              → "head@mba"     (role-host@host)
- *  - "healer-ywata-note-win@ywata-note-win"
- *                                → "healer@ywata-note-win"
+ *  - "healer-example-workstation@example-workstation"
+ *                                → "healer@example-workstation"
  *  - "mamba-todo-manager-mba@mba"→ "mamba-todo-manager@mba"
- *  - "expert-scitex@ywata-note-win" → unchanged (no duplicated host)
+ *  - "expert-scitex@example-workstation" → unchanged (no duplicated host)
  *
  * Rationale: agent IDs are registered as "<role>-<host>" because the
  * agent-container config generates them that way (head.yaml on mba ⇒
@@ -140,31 +140,13 @@ export function escapeHtml(s) {
  * the identity path (lead msg#15578 fix guarantees identity can't be
  * spoofed via env), which means the display path has to map the raw
  * value to the short canonical host label (`mba` / `nas` / `spartan`
- * / `ywata-note-win`). Keys cover both the short form and any common
+ * / `example-workstation`). Keys cover both the short form and any common
  * fqdn the kernel might return.
  *
- * Seeded from ``/api/config`` (``hostname_aliases`` field, loaded
- * synchronously by ``config.ts`` before app.js runs). Falls back to the
- * compile-time table below when the server is unreachable or returns an
- * empty map (e.g. early-boot, offline dev). The compile-time table covers
- * the current 4-host fleet; add entries here only as a fallback safety net
- * — the authoritative source is ``shared/config.yaml`` on the hub.
+ * The dashboard reads the host alias map from /api/config at startup.
  */
-const _COMPILE_TIME_ALIASES: Record<string, string> = {
-  "Yusukes-MacBook-Air": "mba",
-  "Yusukes-MacBook-Air.local": "mba",
-  "DXP480TPLUS-994": "nas",
-  "nas.local": "nas",
-  "spartan-login1": "spartan",
-  "spartan-login1.hpc.unimelb.edu.au": "spartan",
-  // ywata-note-win is its own canonical label — no entry needed.
-};
-const _serverAliases: Record<string, string> =
-  (typeof window !== "undefined" && (window as any).__orochiHostnameAliases) || {};
 export var HOSTNAME_ALIASES: Record<string, string> =
-  Object.keys(_serverAliases).length > 0
-    ? { ..._COMPILE_TIME_ALIASES, ..._serverAliases }
-    : _COMPILE_TIME_ALIASES;
+  (typeof window !== "undefined" && (window as any).__orochiHostnameAliases) || {};
 
 /**
  * Resolve a raw hostname to the short canonical fleet label.
@@ -190,8 +172,8 @@ export function cleanAgentName(name) {
     var host = parts[1];
     /* msg#17472 — alias-map the embedded host before the dedupe so the
      * `<role>-<host>@<host>` collapse sees the canonical label on both
-     * sides (e.g. `lead@Yusukes-MacBook-Air` → `lead@mba`,
-     * `head-mba@Yusukes-MacBook-Air` → `head@mba`). */
+     * sides (e.g. `lead@example-laptop` → `lead@mba`,
+     * `head-mba@example-laptop` → `head@mba`). */
     host = canonicalHost(host);
     var suffix = "-" + host;
     if (host && lead.length > suffix.length && lead.endsWith(suffix)) {
@@ -206,7 +188,7 @@ export function cleanAgentName(name) {
  * Return the agent name with host suffix. If the registered name already
  * contains @host (e.g. "head@mba"), return as-is. Otherwise append
  * "@<machine>" from the agent record so the sidebar always shows an
- * identity tied to a host (mamba shows as "mamba@ywata-note-win" even if
+ * identity tied to a host (mamba shows as "mamba@example-workstation" even if
  * the agent config still registered plain "mamba").
  */
 export function hostedAgentName(a) {
@@ -223,7 +205,7 @@ export function hostedAgentName(a) {
   /* Always pipe the constructed "<name>@<host>" string through
    * cleanAgentName so the role-host suffix gets collapsed
    * (head-mba@mba → head@mba) AND the alias-map fires
-   * (lead@Yusukes-MacBook-Air → lead@mba, msg#17472). The earlier form
+   * (lead@example-laptop → lead@mba, msg#17472). The earlier form
    * returned the raw concatenation and neither transform ran. */
   return host ? cleanAgentName(name + "@" + host) : name;
 }
