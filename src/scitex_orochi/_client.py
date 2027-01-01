@@ -122,7 +122,7 @@ class OrochiClient:
             ack = Message.from_json(raw)
             if ack.type == "error":
                 raise ConnectionError(f"Registration failed: {ack.payload}")
-        log.info("Connected as %s to %s", self.name, self.uri)
+        log.info("Connected as %s to %s", self.name, self.uri.partition("?")[0])
 
     async def disconnect(self) -> None:
         """Close the WebSocket connection."""
