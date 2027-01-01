@@ -10,10 +10,44 @@ from __future__ import annotations
 
 import time
 
+from channels.db import database_sync_to_async
+
 from apps.hub.models import normalize_channel_name
 
 from ._groups import _sanitize_group
-from ._helpers import _load_agent_channel_subs, _persist_agent_subscription
+from ._helpers import (
+    _load_agent_channel_subs,
+    _load_dm_channel_names,
+    _persist_agent_subscription,
+)
+
+
+async def handle_presence(consumer):
+    """Send connected agents and their channels visible to this connection."""
+    from apps.hub.registry import get_agents
+
+    workspace_id = consumer.workspace_id
+    channels = set(await _load_agent_channel_subs(workspace_id, consumer.agent_name))
+    channels.update(
+        await _load_dm_channel_names(workspace_id, consumer.workspace_member_id)
+    )
+    agents = await database_sync_to_async(get_agents)(workspace_id=workspace_id)
+    await consumer.send_json(
+        {
+            "type": "presence",
+            "sender": "orochi-server",
+            "payload": {
+                "agents": {
+                    agent["name"]: {
+                        "status": agent["status"],
+                        "channels": sorted(channels.intersection(agent["channels"])),
+                    }
+                    for agent in agents
+                    if agent["status"] == "online"
+                }
+            },
+        }
+    )
 
 
 async def handle_register(consumer, content):
@@ -288,7 +322,9 @@ async def handle_heartbeat(consumer, content):
     # the heartbeat rather than sending separate task_update /
     # subagents_update frames.
     if "orochi_current_task" in payload:
-        set_orochi_current_task(consumer.agent_name, str(payload.get("orochi_current_task") or ""))
+        set_orochi_current_task(
+            consumer.agent_name, str(payload.get("orochi_current_task") or "")
+        )
     if "orochi_subagent_count" in payload:
         try:
             set_orochi_subagent_count(

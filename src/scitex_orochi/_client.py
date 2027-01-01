@@ -300,22 +300,40 @@ class OrochiClient:
             raise RuntimeError("Not connected")
         msg = Message(type="presence", sender=self.name)
         await self._ws.send(msg.to_json())
-        resp = await self._receive_query_response(msg, "agents")
+        resp = await asyncio.wait_for(
+            self._receive_query_response(msg, "agents"), timeout=10
+        )
         return resp.payload.get("agents", {})
 
     async def _receive_query_response(self, request: Message, field: str) -> Message:
-        """Read a standalone reply without losing interleaved live messages."""
-        resp = Message.from_json(await self._ws.recv())
-        if self._django_mode:
-            return resp
+        """Wait for a protocol reply and keep interleaved live messages."""
+        if self._django_mode and request.type == "query":
+            return Message.from_json(await self._ws.recv())
         while True:
+            raw = await self._ws.recv()
+            resp = Message.from_json(raw)
             if resp.sender == "orochi-server" and field in resp.payload:
                 return resp
             if resp.type == "ack" and resp.payload.get("ref") == request.id:
                 return resp
             if resp.type not in ("ack", "registered"):
-                self._pending.append(resp)
-            resp = Message.from_json(await self._ws.recv())
+                self._pending.append(
+                    self._decode_event(raw) if self._django_mode else resp
+                )
+
+    def _decode_event(self, raw: str | bytes) -> Message:
+        if not self._django_mode:
+            return Message.from_json(raw)
+        data = json.loads(raw)
+        return Message(
+            type=data.get("type", "message"),
+            sender=data.get("sender", ""),
+            payload={
+                "channel": data.get("channel", ""),
+                "content": data.get("text", ""),
+                "metadata": data.get("metadata", {}),
+            },
+        )
 
     async def listen(self) -> AsyncIterator[Message]:
         """Yield incoming messages. Skips ack/error/registered types."""
@@ -326,19 +344,7 @@ class OrochiClient:
                 yield self._pending.popleft()
             async for raw in self._ws:
                 try:
-                    if self._django_mode:
-                        data = json.loads(raw)
-                        msg = Message(
-                            type=data.get("type", "message"),
-                            sender=data.get("sender", ""),
-                            payload={
-                                "channel": data.get("channel", ""),
-                                "content": data.get("text", ""),
-                                "metadata": data.get("metadata", {}),
-                            },
-                        )
-                    else:
-                        msg = Message.from_json(raw)
+                    msg = self._decode_event(raw)
                 except (json.JSONDecodeError, KeyError):
                     continue
                 if msg.type in ("ack", "registered"):

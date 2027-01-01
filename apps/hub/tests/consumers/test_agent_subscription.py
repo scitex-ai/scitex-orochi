@@ -1,5 +1,6 @@
 """Tests for the Orochi hub Django app."""
 
+import contextlib
 import json  # noqa: F401
 from unittest.mock import MagicMock, patch  # noqa: F401
 
@@ -195,3 +196,72 @@ class AgentChannelSubscriptionPersistenceTest(TestCase):
         subs = async_to_sync(_load_agent_channel_subs)(self.ws.id, "worker-f")
         self.assertNotIn("#agent", subs)
         self.assertIn("#heads", subs)
+
+
+class AgentPresenceTest(TestCase):
+    def test_sdk_presence_lists_online_agents_with_only_readable_channels(self):
+        import asyncio
+        from types import SimpleNamespace
+
+        from asgiref.sync import async_to_sync
+
+        from apps.hub.consumers._agent import AgentConsumer
+        from apps.hub.registry import _agents, register_agent
+        from scitex_orochi._client import OrochiClient
+
+        # Arrange
+        workspace = Workspace.objects.create(name="presence-workspace")
+        other_workspace = Workspace.objects.create(name="other-presence-workspace")
+        channel = Channel.objects.create(workspace=workspace, name="#shared")
+        user = User.objects.create(username="agent-reader")
+        ChannelMembership.objects.create(channel=channel, user=user)
+        for name, workspace_id, channels in (
+            ("present-worker", workspace.id, ["#shared", "#restricted"]),
+            ("other-worker", other_workspace.id, ["#shared"]),
+        ):
+            register_agent(name, workspace_id, {"channels": channels})
+            self.addCleanup(_agents.pop, name, None)
+
+        async def query_presence():
+            frames = asyncio.Queue()
+            await frames.put(
+                json.dumps(
+                    {
+                        "type": "message",
+                        "sender": "present-worker",
+                        "channel": "#shared",
+                        "text": "Finished.",
+                    }
+                )
+            )
+
+            async def send_to_client(frame):
+                await frames.put(json.dumps(frame))
+
+            consumer = AgentConsumer()
+            consumer.workspace_id = workspace.id
+            consumer.workspace_member_id = None
+            consumer.agent_name = "reader"
+            consumer.send_json = send_to_client
+
+            async def send_to_server(raw):
+                await consumer.receive_json(json.loads(raw))
+
+            client = OrochiClient("reader", ws_path="/ws/agent/")
+            client._ws = SimpleNamespace(send=send_to_server, recv=frames.get)
+            result = await client.who()
+            async with contextlib.aclosing(client.listen()) as messages:
+                event = await anext(messages)
+            return result, event.content
+
+        # Act
+        result = async_to_sync(query_presence)()
+
+        # Assert
+        self.assertEqual(
+            result,
+            (
+                {"present-worker": {"status": "online", "channels": ["#shared"]}},
+                "Finished.",
+            ),
+        )
