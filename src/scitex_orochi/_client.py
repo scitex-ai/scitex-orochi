@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+from collections import deque
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -76,6 +77,7 @@ class OrochiClient:
 
         self._ws = None
         self._listen_task: asyncio.Task | None = None
+        self._pending: deque[Message] = deque()
 
     async def connect(self) -> None:
         """Connect and register with the Orochi server."""
@@ -129,6 +131,7 @@ class OrochiClient:
         if self._ws:
             await self._ws.close()
             self._ws = None
+        self._pending.clear()
 
     async def __aenter__(self) -> OrochiClient:
         await self.connect()
@@ -288,8 +291,7 @@ class OrochiClient:
             payload={"channel": channel, "since": since, "limit": limit},
         )
         await self._ws.send(msg.to_json())
-        raw = await self._ws.recv()
-        resp = Message.from_json(raw)
+        resp = await self._receive_query_response(msg, "history")
         return resp.payload.get("history", [])
 
     async def who(self) -> dict:
@@ -298,15 +300,30 @@ class OrochiClient:
             raise RuntimeError("Not connected")
         msg = Message(type="presence", sender=self.name)
         await self._ws.send(msg.to_json())
-        raw = await self._ws.recv()
-        resp = Message.from_json(raw)
+        resp = await self._receive_query_response(msg, "agents")
         return resp.payload.get("agents", {})
+
+    async def _receive_query_response(self, request: Message, field: str) -> Message:
+        """Read a standalone reply without losing interleaved live messages."""
+        resp = Message.from_json(await self._ws.recv())
+        if self._django_mode:
+            return resp
+        while True:
+            if resp.sender == "orochi-server" and field in resp.payload:
+                return resp
+            if resp.type == "ack" and resp.payload.get("ref") == request.id:
+                return resp
+            if resp.type not in ("ack", "registered"):
+                self._pending.append(resp)
+            resp = Message.from_json(await self._ws.recv())
 
     async def listen(self) -> AsyncIterator[Message]:
         """Yield incoming messages. Skips ack/error/registered types."""
         if not self._ws:
             raise RuntimeError("Not connected")
         try:
+            while self._pending:
+                yield self._pending.popleft()
             async for raw in self._ws:
                 try:
                     if self._django_mode:
