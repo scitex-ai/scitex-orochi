@@ -291,7 +291,9 @@ class OrochiClient:
             payload={"channel": channel, "since": since, "limit": limit},
         )
         await self._ws.send(msg.to_json())
-        resp = await self._receive_query_response(msg, "history")
+        resp = await asyncio.wait_for(
+            self._receive_query_response(msg, "history"), timeout=10
+        )
         return resp.payload.get("history", [])
 
     async def who(self) -> dict:
@@ -307,14 +309,16 @@ class OrochiClient:
 
     async def _receive_query_response(self, request: Message, field: str) -> Message:
         """Wait for a protocol reply and keep interleaved live messages."""
-        if self._django_mode and request.type == "query":
-            return Message.from_json(await self._ws.recv())
         while True:
             raw = await self._ws.recv()
             resp = Message.from_json(raw)
-            if resp.sender == "orochi-server" and field in resp.payload:
-                return resp
-            if resp.type == "ack" and resp.payload.get("ref") == request.id:
+            ref = resp.payload.get("ref")
+            if resp.sender == "orochi-server" and ref in (None, request.id):
+                if field in resp.payload:
+                    return resp
+                if resp.type == "error" and ref == request.id:
+                    raise ValueError(resp.payload.get("message", "Query failed"))
+            if resp.type == "ack" and ref == request.id:
                 return resp
             if resp.type not in ("ack", "registered"):
                 self._pending.append(

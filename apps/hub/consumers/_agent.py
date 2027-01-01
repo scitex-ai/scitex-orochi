@@ -33,6 +33,7 @@ from ._agent_handlers import (
     handle_subscription,
     handle_task_update,
 )
+from ._agent_history import handle_history
 from ._agent_identity import (
     active_session_with_different_uuid,
     any_active_session_enforces_cardinality,
@@ -425,6 +426,8 @@ class AgentConsumer(AgentEventsMixin, AsyncJsonWebsocketConsumer):
 
         if msg_type == "register":
             await handle_register(self, content)
+        elif msg_type == "query":
+            await handle_history(self, content)
         elif msg_type == "presence":
             await handle_presence(self)
         elif msg_type in ("subscribe", "unsubscribe"):

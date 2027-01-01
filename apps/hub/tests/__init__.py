@@ -15,6 +15,7 @@ top level. Django's default test discovery walks the sub-packages.
 # Mirror-package tests
 from apps.hub.tests.consumers.test_agent_message_echo import *  # noqa: F401,F403
 from apps.hub.tests.consumers.test_agent_subs_refresh import *  # noqa: F401,F403
+from apps.hub.tests.consumers.test_agent_history import *  # noqa: F401,F403
 from apps.hub.tests.consumers.test_agent_subscription import *  # noqa: F401,F403
 from apps.hub.tests.consumers.test_dm import *  # noqa: F401,F403
 from apps.hub.tests.consumers.test_mentions import *  # noqa: F401,F403
