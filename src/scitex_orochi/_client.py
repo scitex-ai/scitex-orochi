@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+from collections import deque
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -76,6 +77,7 @@ class OrochiClient:
 
         self._ws = None
         self._listen_task: asyncio.Task | None = None
+        self._pending: deque[Message] = deque()
 
     async def connect(self) -> None:
         """Connect and register with the Orochi server."""
@@ -122,13 +124,14 @@ class OrochiClient:
             ack = Message.from_json(raw)
             if ack.type == "error":
                 raise ConnectionError(f"Registration failed: {ack.payload}")
-        log.info("Connected as %s to %s", self.name, self.uri)
+        log.info("Connected as %s to %s", self.name, self.uri.partition("?")[0])
 
     async def disconnect(self) -> None:
         """Close the WebSocket connection."""
         if self._ws:
             await self._ws.close()
             self._ws = None
+        self._pending.clear()
 
     async def __aenter__(self) -> OrochiClient:
         await self.connect()
@@ -288,8 +291,9 @@ class OrochiClient:
             payload={"channel": channel, "since": since, "limit": limit},
         )
         await self._ws.send(msg.to_json())
-        raw = await self._ws.recv()
-        resp = Message.from_json(raw)
+        resp = await asyncio.wait_for(
+            self._receive_query_response(msg, "history"), timeout=10
+        )
         return resp.payload.get("history", [])
 
     async def who(self) -> dict:
@@ -298,30 +302,53 @@ class OrochiClient:
             raise RuntimeError("Not connected")
         msg = Message(type="presence", sender=self.name)
         await self._ws.send(msg.to_json())
-        raw = await self._ws.recv()
-        resp = Message.from_json(raw)
+        resp = await asyncio.wait_for(
+            self._receive_query_response(msg, "agents"), timeout=10
+        )
         return resp.payload.get("agents", {})
+
+    async def _receive_query_response(self, request: Message, field: str) -> Message:
+        """Wait for a protocol reply and keep interleaved live messages."""
+        while True:
+            raw = await self._ws.recv()
+            resp = Message.from_json(raw)
+            ref = resp.payload.get("ref")
+            if resp.sender == "orochi-server" and ref in (None, request.id):
+                if field in resp.payload:
+                    return resp
+                if resp.type == "error" and ref == request.id:
+                    raise ValueError(resp.payload.get("message", "Query failed"))
+            if resp.type == "ack" and ref == request.id:
+                return resp
+            if resp.type not in ("ack", "registered"):
+                self._pending.append(
+                    self._decode_event(raw) if self._django_mode else resp
+                )
+
+    def _decode_event(self, raw: str | bytes) -> Message:
+        if not self._django_mode:
+            return Message.from_json(raw)
+        data = json.loads(raw)
+        return Message(
+            type=data.get("type", "message"),
+            sender=data.get("sender", ""),
+            payload={
+                "channel": data.get("channel", ""),
+                "content": data.get("text", ""),
+                "metadata": data.get("metadata", {}),
+            },
+        )
 
     async def listen(self) -> AsyncIterator[Message]:
         """Yield incoming messages. Skips ack/error/registered types."""
         if not self._ws:
             raise RuntimeError("Not connected")
         try:
+            while self._pending:
+                yield self._pending.popleft()
             async for raw in self._ws:
                 try:
-                    if self._django_mode:
-                        data = json.loads(raw)
-                        msg = Message(
-                            type=data.get("type", "message"),
-                            sender=data.get("sender", ""),
-                            payload={
-                                "channel": data.get("channel", ""),
-                                "content": data.get("text", ""),
-                                "metadata": data.get("metadata", {}),
-                            },
-                        )
-                    else:
-                        msg = Message.from_json(raw)
+                    msg = self._decode_event(raw)
                 except (json.JSONDecodeError, KeyError):
                     continue
                 if msg.type in ("ack", "registered"):
